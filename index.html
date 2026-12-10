@@ -128,6 +128,57 @@ td .asg-chip{display:block;width:max-content;margin:3px 0 0}
 :host([data-w="xs"]) .ogg td.c,:host([data-w="sm"]) .ogg td.c{text-align:left}
 :host([data-w="xs"]) .ogg td.act,:host([data-w="sm"]) .ogg td.act{text-align:left;display:flex;gap:6px;flex-wrap:wrap}
 @media print{#v-org .ogg-bar{display:none!important}#v-org .ogg-w{max-height:none;overflow:visible}}
+
+/* ---- v18: navegación por espacios, «Hoy» y alta rápida ---- */
+.subnav{background:#fff;border-bottom:1px solid var(--line)}
+.subnav-in{display:flex;gap:4px;padding:0 24px;max-width:1520px;margin:0 auto;overflow-x:auto}
+.subnav button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px 8px;font:inherit;font-weight:600;font-size:14px;color:var(--ink-2);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.subnav button:hover{color:var(--ink)}
+.subnav button[aria-current=page]{color:var(--navy);border-bottom-color:var(--red)}
+.subnav .cnt{background:var(--b100);color:var(--b700);border-radius:10px;padding:0 7px;font-size:12px;font-weight:700}
+.nav .cnt.cnt-late{background:var(--red);color:#fff}.nav .cnt.cnt-due{background:#f5b400;color:#3a2a00}
+.hy-ks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 14px}
+.hy-k{appearance:none;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--b300);border-radius:10px;padding:12px 14px;cursor:pointer;display:grid;gap:6px;min-height:44px}
+.hy-k:hover{box-shadow:0 2px 10px rgba(4,0,64,.10)}
+.hy-k.ok{border-left-color:#1f9d55}.hy-k.due{border-left-color:#f5b400}.hy-k.late{border-left-color:var(--red)}
+.hy-kb{display:flex;align-items:baseline;gap:8px}.hy-kb{font-size:30px;font-weight:800;line-height:1}.hy-kb small{font-size:13px;font-weight:500;color:var(--ink-2)}
+.hy-kbar{display:block;height:6px;background:var(--b100);border-radius:4px;overflow:hidden}.hy-kbar i{display:block;height:100%;background:var(--b500)}
+.hy-k.ok .hy-kbar i{background:#1f9d55}.hy-k.late .hy-kbar i{background:var(--red)}
+.hy-km{font-size:12.5px;color:var(--ink-2)}
+.hy-c{margin:0 0 14px}
+.hy-c .card-h{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;justify-content:space-between}
+.hy-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hy-rl,.hy-tl,.hy-hls{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hy-r{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface-2)}
+.hy-r.done{background:#f2faf5;border-color:#bfe5cc}
+.hy-rh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.hy-rn{flex:1 1 260px;min-width:0}.hy-rn small{display:block;color:var(--ink-3);font-size:12.5px;margin-top:2px}
+.hy-ru{display:flex;gap:8px;align-items:center}
+.hy-ok{min-height:40px}
+.hy-fs{display:grid;grid-template-columns:150px 90px 150px 1fr 1fr;gap:8px 10px;margin-top:10px}
+.hy-f{display:grid;gap:3px;font-size:12px;color:var(--ink-3);font-weight:600}
+.hy-f input,.hy-f select,.hy-add input,.hy-add select,.hy-ha select,.hy-hl input{font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:7px;padding:7px 9px;min-height:38px;width:100%;box-sizing:border-box}
+.hy-f input:focus,.hy-f select:focus,.hy-add input:focus,.hy-add select:focus,.hy-hl input:focus{outline:2px solid var(--b500);outline-offset:1px}
+.hy-hb{display:flex;align-items:center;gap:12px;margin:2px 0 10px}.hy-hb .hrs-bar{flex:1}.hy-hb b{white-space:nowrap}
+.hy-hl{display:grid;grid-template-columns:minmax(160px,1.2fr) 92px minmax(160px,2fr) 40px;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.hy-hn{min-width:0;overflow-wrap:anywhere;font-weight:600}.hy-hh{display:flex;align-items:center;gap:4px}.hy-hh input{text-align:right}
+.hy-ha{margin-top:10px;max-width:420px}
+.hy-add{display:grid;grid-template-columns:minmax(150px,1fr) minmax(200px,2.4fr) 110px auto;gap:8px;margin:2px 0 12px}
+.hy-t{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--surface-2)}
+.hy-t.doing{border-left:4px solid var(--b500)}
+.hy-tc{appearance:none;width:44px;height:44px;border:0;background:none;cursor:pointer;padding:0;justify-self:center;position:relative}
+.hy-tc::before{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:2px solid var(--line-2);background:#fff;box-sizing:border-box}
+.hy-tc:hover::before{border-color:#1f9d55;background:#e7f6ee}
+.hy-ok:not(.pri){background:#fff;color:#14663a;border-color:#8fcfa8}.hy-ok:not(.pri):hover{background:#e7f6ee}
+.hy-tb{min-width:0}.hy-tb small{display:block;color:var(--ink-3);font-size:12.5px}.hy-late{color:var(--red-d);font-weight:700}
+.hy-tg{font-size:12px;font-weight:700;color:var(--b600)}
+@media (max-width:1100px),(pointer:coarse),(hover:none){.hy-t{grid-template-columns:44px 1fr auto}.hy-t .btn,.hy-t .hy-tg{grid-column:2/-1;justify-self:start}.hy-hl .btn{min-height:44px;min-width:44px}.hy-ok,.hy-k,.hy-add .btn,.hy-tools .btn{min-height:44px}.hy-f input,.hy-f select,.hy-add input,.hy-add select,.hy-ha select,.hy-hl input{min-height:44px}.subnav button{min-height:44px}.hy-f input[type=checkbox]{min-height:0}}
+:host([data-w="md"]) .hy-fs,:host([data-w="lg"]) .hy-fs{grid-template-columns:150px 90px 150px 1fr}:host([data-w="md"]) .hy-fs .hy-w:last-child,:host([data-w="lg"]) .hy-fs .hy-w:last-child{grid-column:1/-1}
+:host([data-w="xs"]) .hy-ks,:host([data-w="sm"]) .hy-ks{grid-template-columns:repeat(3,1fr);gap:6px}:host([data-w="xs"]) .hy-k,:host([data-w="sm"]) .hy-k{padding:8px 8px;gap:4px}:host([data-w="xs"]) .hy-kb,:host([data-w="sm"]) .hy-kb{font-size:22px;flex-direction:column;gap:2px;align-items:flex-start}:host([data-w="xs"]) .hy-kb small,:host([data-w="sm"]) .hy-kb small{font-size:11px;line-height:1.2}:host([data-w="xs"]) .hy-km,:host([data-w="sm"]) .hy-km{display:none}
+:host([data-w="xs"]) .hy-fs,:host([data-w="sm"]) .hy-fs{grid-template-columns:1fr 1fr}:host([data-w="xs"]) .hy-fs .hy-w,:host([data-w="sm"]) .hy-fs .hy-w{grid-column:1/-1}
+:host([data-w="xs"]) .hy-hl,:host([data-w="sm"]) .hy-hl{grid-template-columns:1fr 92px 44px}:host([data-w="xs"]) .hy-hl .hy-hn,:host([data-w="sm"]) .hy-hl .hy-hn{grid-column:1/-1}:host([data-w="xs"]) .hy-hl .hy-hm,:host([data-w="sm"]) .hy-hl .hy-hm{grid-column:1/2;grid-row:2}
+:host([data-w="xs"]) .hy-add,:host([data-w="sm"]) .hy-add{grid-template-columns:1fr 1fr}:host([data-w="xs"]) .hy-add [data-hyt],:host([data-w="sm"]) .hy-add [data-hyt]{grid-column:1/-1;order:-1}
+:host([data-w="xs"]) .subnav-in,:host([data-w="sm"]) .subnav-in{padding:0 8px}
 </script>
 <script id="app-logo" type="text/plain">data:image/png;base64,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</script>
 <script>
@@ -195,7 +246,7 @@ const LOG = (...a) => { try { console.warn('[Seguimiento]', ...a); } catch (e) {
 
 /* ---------- preferencias personales (no se comparten con el equipo) ---------- */
 const PREF_KEY = 'gloria_prefs_v1' + (OPT.scope ? ':' + OPT.scope : '');
-const PREFS = { limite: null, usuario: '', noInfoTareas: false, kcol: 'todo', view: 'res' };
+const PREFS = { limite: null, usuario: '', noInfoTareas: false, kcol: 'todo', view: 'hoy' };
 function loadPrefs() { try { const t = localStorage.getItem(PREF_KEY); if (t) Object.assign(PREFS, JSON.parse(t)); } catch (e) { /* sin almacenamiento */ } }
 function savePrefs() { try { localStorage.setItem(PREF_KEY, JSON.stringify(PREFS)); } catch (e) { /* sin almacenamiento */ } }
 /* Usuario: en SharePoint es la identidad real de la sesión; en el HTML independiente es el nombre que cada persona escribe. */
@@ -3603,7 +3654,7 @@ function swToggle(pid, hecho) {
 
 /* ---------- aviso (se dibuja en la franja de avisos, en cualquier pantalla menos esta) ---------- */
 function swBannerHTML(it, btn) {
-  if (VIEW === 'sem') return '';
+  if (VIEW === 'sem' || VIEW === 'hoy') return '';
   const S = swAlerta(); if (!S || PREFS.swSnooze === S.hoy) return '';
   const tarde = S.fase === 'tarde', d = diffDays(S.hoy, S.due);
   const body = tarde
@@ -4291,8 +4342,8 @@ function wireOrgDrag() {
 /* =====================================================================
    Interfaz: avisos, tooltips, diálogos, foco, cabecera, navegación y eventos
    ===================================================================== */
-let VIEW = 'res';
-const VIEWS = { res: 'Resumen', tab: 'Tablero', pro: 'Proyectos', rep: 'Reporte', sem: 'Revisión semanal', hrs: 'Horas', org: 'Organigrama', mae: 'Maestros' };
+let VIEW = 'hoy';
+const VIEWS = { hoy: 'Hoy', res: 'Resumen', tab: 'Tablero', pro: 'Proyectos', rep: 'Reporte', sem: 'Revisión semanal', hrs: 'Horas', org: 'Organigrama', mae: 'Maestros' };
 const MSG_RO = 'Tienes permiso de solo lectura en la carpeta de datos: no puedes hacer cambios.';
 const CSSq = v => String(v).replace(/["\\]/g, '\\$&');
 
@@ -4334,7 +4385,7 @@ function posTip(x, y) {
 const hideTip = () => { const t = tipEl(); if (t) t.classList.remove('on'); };
 
 /* ---------- foco: recordar quién abrió un diálogo y devolverle el foco al cerrarlo ---------- */
-const FOCUS_ATTRS = ['data-khd', 'data-kmv', 'data-open-task', 'data-open', 'data-kt', 'data-f', 'data-fm', 'data-act', 'data-view', 'data-colvis', 'data-sort', 'data-msel', 'data-mtab', 'data-q', 'data-tv', 'data-kcol', 'data-pcstep', 'data-swchk', 'data-swsel', 'data-rpmv'];
+const FOCUS_ATTRS = ['data-hyp', 'data-hyh', 'data-hy', 'data-hyadd', 'data-hyt', 'data-space', 'data-khd', 'data-kmv', 'data-open-task', 'data-open', 'data-kt', 'data-f', 'data-fm', 'data-act', 'data-view', 'data-colvis', 'data-sort', 'data-msel', 'data-mtab', 'data-q', 'data-tv', 'data-kcol', 'data-pcstep', 'data-swchk', 'data-swsel', 'data-rpmv'];
 function describeFocus(el) {
   if (!el || el === document.body || !el.getAttribute) return null;
   if (el.id) return '#' + CSS.escape(el.id);
@@ -4479,12 +4530,18 @@ function renderHeader() {
   const s = $('#srcinfo');
   const where = IS_SP ? syncLabel() : '<span class="lock">● datos solo en este equipo</span>';
   s.innerHTML = DB.fuente ? `<span class="src-l">Línea base: <b>${esc(DB.fuente)}</b><span class="src-d"><br>${DB.cargadoEn ? 'cargada el ' + fmtD(isoDate(new Date(DB.cargadoEn))) : ''}</span></span> <span class="src-w">${where}</span>` : where;
-  $$('.nav [data-view]').forEach(b => { const on = b.dataset.view === VIEW; if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  const ab = DB.tareas.filter(t => isOpen(t) && !oculto(IX.proj.get(t.proyectoId))).length, npro = DB.proyectos.filter(p => !oculto(p)).length;
+  { const sp = spaceOf(VIEW);
+    $$('.nav [data-space]').forEach(b => { const x = SPACES.find(z => z.k === b.dataset.space); b.dataset.view = spaceLast(x); if (x === sp) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    const sn = $('#subnav');
+    if (sn) {
+      if (sp.v.length > 1) { sn.hidden = false; sn.innerHTML = `<div class="subnav-in" role="group" aria-label="Vistas de ${esc(sp.l)}">${sp.v.map(([k, l]) => `<button type="button" data-view="${k}"${k === VIEW ? ' aria-current="page"' : ''}>${esc(l)}${k === 'tab' ? `<span class="cnt">${ab}</span>` : ''}</button>`).join('')}</div>`; }
+      else if (!sn.hidden) { sn.hidden = true; sn.innerHTML = ''; }
+    }
+  }
   navFollow();
-  const ab = DB.tareas.filter(t => isOpen(t) && !oculto(IX.proj.get(t.proyectoId))).length;
-  $('#cnt-tab').textContent = ab; $('#cnt-pro').textContent = DB.proyectos.filter(p => !oculto(p)).length;
-  $('#cnt-tab').hidden = !DB.proyectos.length; $('#cnt-pro').hidden = !DB.proyectos.length;
-  { const sb = swBadge(), c = $('#cnt-sem'); if (c) { c.hidden = !sb; if (sb) { c.textContent = sb.n; c.classList.toggle('cnt-late', sb.tarde); c.classList.toggle('cnt-due', !sb.tarde); c.setAttribute('aria-label', `${sb.n} por actualizar`); } } }
+  { const c = $('#cnt-pro'); if (c) { c.textContent = npro; c.hidden = !DB.proyectos.length; } }
+  { const sb = swBadge(), c = $('#cnt-hoy'); if (c) { c.hidden = !sb; if (sb) { c.textContent = sb.n; c.classList.toggle('cnt-late', sb.tarde); c.classList.toggle('cnt-due', !sb.tarde); c.setAttribute('aria-label', `${sb.n} por actualizar`); } } }
   const ub = $('#btn-user');
   if (ub) {
     const u = getUser(); ub.querySelector('span').textContent = u || 'Definir usuario';
@@ -4530,16 +4587,16 @@ function toggleFbar(btn) {
   if (open) { const q = $('#q'); if (q && !isCoarse()) q.focus(); }
 }
 function setView(v, noRender) {
-  VIEW = v; PREFS.view = v; savePrefs();
+  VIEW = v; PREFS.view = v; PREFS.spaceLast = Object.assign({}, PREFS.spaceLast, { [spaceOf(v).k]: v }); savePrefs();
   if (!IS_HOSTID && location.hash !== '#' + v) { try { history.replaceState(null, '', '#' + v); } catch (e) { /* sin historial */ } }
   $$('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
-  $('#fbar').hidden = (v === 'mae' || v === 'hrs' || v === 'sem' || v === 'org');
+  $('#fbar').hidden = (v === 'mae' || v === 'hrs' || v === 'sem' || v === 'org' || v === 'hoy');
   if (!noRender) { renderAll(); const m = $('#main'); if (m && m.scrollIntoView && HOST.getBoundingClientRect().top < 0) m.scrollIntoView({ block: 'start' }); }
   /* la barra de secciones se desplaza a mano (scrollIntoView movería el punto de partida del Tab y el primer Tab se saltaría la cabecera) */
-  const cur = ROOT.querySelector(`.nav [data-view="${v}"]`), nv = ROOT.querySelector('.nav-in');
+  const cur = ROOT.querySelector(`.nav [data-space="${spaceOf(v).k}"]`), nv = ROOT.querySelector('.nav-in');
   if (cur && nv && nv.scrollWidth > nv.clientWidth + 1) { const r = cur.getBoundingClientRect(), n = nv.getBoundingClientRect(); nv.scrollLeft += (r.left + r.width / 2) - (n.left + n.width / 2); }
 }
-const VIEW_FN = { res: () => renderResumen(), tab: () => renderTablero(), pro: () => renderProyectos(), rep: () => renderReporte(), sem: () => renderSemanal(), hrs: () => renderHoras(), org: () => renderOrganigrama(), mae: () => renderMaestros() };
+const VIEW_FN = { hoy: () => renderHoy(), res: () => renderResumen(), tab: () => renderTablero(), pro: () => renderProyectos(), rep: () => renderReporte(), sem: () => renderSemanal(), hrs: () => renderHoras(), org: () => renderOrganigrama(), mae: () => renderMaestros() };
 let PENDING_RENDER = false;
 /* ¿la persona está escribiendo en un campo de la vista? (no se repinta debajo de ella) */
 /* alguien está escribiendo o eligiendo en un campo: no se redibuja debajo de sus manos. Las casillas de la revisión semanal no cuentan (al redibujar recuperan el foco), para que los cambios de otras personas se vean al instante */
@@ -4650,6 +4707,7 @@ function onClick(e) {
   if ((el = t.closest('[data-tv]'))) { const id = el.dataset.tv; TV.has(id) ? TV.delete(id) : TV.add(id); renderAll(); return; }
   if ((el = t.closest('[data-h]'))) { hrsAct(el); return; }
   if ((el = t.closest('[data-og],[data-ogt],[data-oga]'))) { orgAct(el); return; }
+  if ((el = t.closest('[data-hy]'))) { hoyAct(el); return; }
   if ((el = t.closest('[data-view]'))) { setView(el.dataset.view); return; }
   if ((el = t.closest('[data-pcstep]'))) {
     const k = el.dataset.pcstep, d = +el.dataset.d; pcolStep(k, d);
@@ -4676,7 +4734,7 @@ function onClick(e) {
     const a = el.dataset.act;
     if (a === 'load') { if (!canEdit()) toast(MSG_RO, 'err'); else $('#file-xlsx').click(); }
     else if (a === 'newtask') openTask({ estado: el.dataset.estado || 'todo' });
-    else if (a === 'newproj') openProject(null);
+    else if (a === 'newproj') quickProject();
     else if (a === 'user') askUser(true);
     else if (a === 'archivar') openArchive();
     else if (a === 'actividad') openActivity();
@@ -4699,7 +4757,7 @@ function onClick(e) {
     else if (a === 'colmenu') { KMENU = !KMENU; const ml = $('#kmenu-list'); if (ml) ml.hidden = !KMENU; el.setAttribute('aria-expanded', KMENU); if (KMENU) { const c = ml.querySelector('input'); if (c) c.focus(); } }
     else if (a === 'reptask') openTask({ proyectoId: el.dataset.pid });
     else if (a === 'rpordreset') resetOrdenP(el.dataset.pid);
-    else if (a === 'swopen') setView('sem');
+    else if (a === 'swopen') { setView('hoy'); setTimeout(() => { const r = $('#hy-rev'); if (r && r.scrollIntoView) r.scrollIntoView({ block: 'start' }); }, 60); }
     else if (a === 'swsnooze') { PREFS.swSnooze = swHoy(); savePrefs(); renderBanner(); liveSay('Aviso pospuesto hasta mañana.'); }
     else if (a === 'swics') swICS();
     else if (a === 'pcmenu') { PCMENU = !PCMENU; const ml = $('#pcm-list'); if (ml) ml.hidden = !PCMENU; el.setAttribute('aria-expanded', PCMENU); if (PCMENU) { const f = ml.querySelector('button:not([disabled])'); if (f) f.focus(); } }
@@ -6072,6 +6130,242 @@ function updateSaveBadge() {
   if (el.className !== cls) el.className = cls;
   renderBanner();
 }
+
+/*@@ m4g_hoy @@*/
+/* =====================================================================
+   v18 · «Hoy»: lo que se hace todos los días y todas las semanas, sin abrir diálogos.
+   · Revisión semanal: cada proyecto en curso con sus 5 campos de seguimiento editables en la fila (se guardan al salir del campo)
+     y un solo botón «Listo / Sin novedades» que sella la actualización y marca la revisión de la semana.
+   · Horas de hoy: «Registrar mi día» reparte las horas según la asignación y la actividad del tablero (mismas reglas que Horas › Registro diario).
+   · Mis tareas: alta rápida (escribe y Enter) y avance con un clic.
+   Todo escribe en el mismo modelo de datos (proyectos, tareas, horas, revisiones): no hay datos nuevos.
+   ===================================================================== */
+let HY_PROY = '', HY_DIRTY = new Set(), HY_NEW = new Set(), HY_OPEN = new Set();     // HY_NEW: tareas creadas desde «Hoy» en esta sesión (se muestran primero para poder avanzarlas)
+const hoyUser = () => getUser();
+function hoyEstados(p) { return (DB.maestros.estados || []).filter(e => e.activo !== false || e.nombre === p.estado).map(e => e.nombre); }
+function hoyPct(p) { return typeof p.asignacion === 'number' ? String(Math.round(p.asignacion * 1000) / 10).replace('.', ',') : ''; }
+
+/* guarda un campo de seguimiento de un proyecto (desde la fila de «Hoy») */
+function hoyProjSet(t) {
+  const pid = t.dataset.pid, k = t.dataset.hyp, p = IX.proj.get(pid); if (!p) return;
+  if (!canEdit()) { toast(MSG_RO, 'err'); renderHoy(); return; }
+  let v = t.value.trim();
+  if (k === 'asignacion') {
+    if (v === '') v = null; else { const n = parseFloat(v.replace(',', '.')); if (isNaN(n) || n < 0 || n > 100) { toast('La asignación debe estar entre 0 y 100 %.', 'err'); t.value = hoyPct(p); return; } v = n / 100; }
+  }
+  if ((p[k] ?? '') === (v ?? '')) return;
+  needUser(() => {
+    p[k] = v; p.actualizado = CORTE; p.actualizadoPor = getUser() || MIN_USER; HY_DIRTY.add(pid);
+    reindex(); saveSoon(); renderAll(true);
+    liveSay(`${clip(p.nombre)}: ${k === 'estado' ? 'estado' : k === 'asignacion' ? 'asignación' : k === 'fechaCompromiso' ? 'fecha compromiso' : k === 'proximoHito' ? 'próximo hito' : 'riesgo'} actualizado.`);
+  });
+}
+/* «Listo»: sella la actualización del proyecto y marca la revisión de la semana (un solo clic) */
+function hoyListo(pid, hecho, silent) {
+  if (!canEdit()) { toast(MSG_RO, 'err'); return; }
+  const p = IX.proj.get(pid); if (!p) return;
+  needUser(() => {
+    if (hecho) { p.actualizado = CORTE; p.actualizadoPor = getUser() || MIN_USER; }
+    HY_DIRTY.delete(pid);
+    swToggle(pid, hecho);
+  });
+}
+async function hoyBulk() {
+  const S = swState(swSoloMios()), falta = S.items.filter(i => !i.hecho);
+  if (!falta.length) return;
+  if (!await confirmDlg('Todo sin novedades', `Se marcarán ${falta.length} ${plural(falta.length, 'proyecto', 'proyectos')} como actualizados esta semana (sin cambiar ningún dato). Usa esto solo si realmente no hay novedades.`, `Marcar ${falta.length}`)) return;
+  needUser(() => {
+    const week = swMonday(swHoy());
+    falta.forEach(({ p }) => {
+      const id = 'rv-' + week + '-' + p.id; let r = (DB.revisiones || []).find(x => x.id === id);
+      if (!r) { if (!Array.isArray(DB.revisiones)) DB.revisiones = []; r = { id, sem: week, proyectoId: p.id, hecho: false, por: '', cuando: '' }; DB.revisiones.push(r); }
+      r.hecho = true; r.por = getUser() || MIN_USER; r.cuando = nowISO(); p.actualizado = CORTE; p.actualizadoPor = getUser() || MIN_USER;
+    });
+    HY_DIRTY.clear(); reindex(); saveSoon(); renderAll(); toast(`${falta.length} ${plural(falta.length, 'proyecto marcado', 'proyectos marcados')} como actualizados.`);
+  });
+}
+
+/* ----- horas de hoy ----- */
+function hoyHorasAuto() {
+  const user = getUser(), hoy = hToday(); if (!hCanWrite()) { toast(canEdit() ? 'Define tu nombre de usuario para registrar horas.' : MSG_RO, 'err'); return; }
+  const L = hLines(user, hoy, hoy), meta = hMeta(hoy), tot = hr1(L.reduce((a, h) => a + (+h.horas || 0), 0)), rem = hr1(meta - tot);
+  if (!meta) { toast('Hoy no es día laborable: no se exige registro.', 'err'); return; }
+  if (rem <= HRS_TOL) { toast('El día ya está completo.'); return; }
+  if (L.length) hSplit(L, rem);
+  else {
+    const S = hSugerencias(user, hoy); let ps = S.map(x => x.p).filter(isAct);
+    if (!ps.length) ps = DB.proyectos.filter(p => isAct(p) && swMine(p) && hPeso({ proyectoId: p.id }) > 0);
+    if (!ps.length) ps = DB.proyectos.filter(p => isAct(p) && hPeso({ proyectoId: p.id }) > 0);
+    if (!ps.length) { toast('Ningún proyecto tiene % de asignación para repartir. Agrega líneas con «Agregar proyecto o actividad».', 'err'); return; }
+    const sh = hReparto(ps.map(p => ({ proyectoId: p.id })), meta);
+    ps.forEach((p, i) => { const sg = S.find(x => x.p.id === p.id); hNew(user, hoy, 'p:' + p.id, sh[i], sg ? hMotivoSug(sg) : 'Seguimiento del proyecto'); });
+  }
+  saveSoon(); renderAll(); toast(`Día registrado: ${hfmt(meta)} h repartidas. Ajusta las horas si hace falta.`);
+}
+function hoyHorasSet(t) {
+  const user = getUser(), h = DB.horas.find(x => x.id === t.dataset.hyh); if (!h || !hSame(h.usuario, user)) return;
+  if (!hCanWrite()) { toast(MSG_RO, 'err'); renderHoy(); return; }
+  if (t.dataset.f === 'm') h.motivo = t.value.trim().replace(/\s+/g, ' ').slice(0, 240);
+  else { const n = parseFloat(String(t.value).replace(',', '.')); if (isNaN(n) || n < 0 || n > 24) { toast('Las horas deben estar entre 0 y 24.', 'err'); renderHoy(); return; } h.horas = hr1(n); }
+  saveSoon(); renderAll(true);
+}
+function hoyHorasDel(id) {
+  const user = getUser(), h = DB.horas.find(x => x.id === id); if (!h || !hSame(h.usuario, user) || !hCanWrite()) return;
+  const i = DB.horas.indexOf(h); DB.horas.splice(i, 1); saveSoon(); renderAll();
+  toast('Línea quitada.', '', 'Deshacer', () => { if (!DB.horas.some(x => x.id === h.id)) DB.horas.splice(Math.min(i, DB.horas.length), 0, h); saveSoon(); renderAll(); });
+}
+function hoyHorasAdd(key) {
+  const user = getUser(), hoy = hToday(); if (!key || !hCanWrite()) return;
+  const L = hLines(user, hoy, hoy), rem = Math.max(0, hr1(hMeta(hoy) - L.reduce((a, h) => a + (+h.horas || 0), 0)));
+  const t = key.startsWith('p:') ? IX.proj.get(key.slice(2)) : null;
+  hNew(user, hoy, key, rem, t ? 'Seguimiento del proyecto' : ''); saveSoon(); renderAll();
+}
+function hoyHorasOpts(user, hoy) {
+  const have = new Set(hLines(user, hoy, hoy).map(hKeyOf)), cats = DB.maestros.categoriasHoras.filter(c => c.activo !== false && !have.has('c:' + c.id));
+  const ps = DB.proyectos.filter(p => isAct(p) && !have.has('p:' + p.id)).sort((a, b) => cmp(a.nombre, b.nombre));
+  const grp = (t, L) => L.length ? `<optgroup label="${t}">${L.join('')}</optgroup>` : '';
+  return '<option value="">+ Agregar proyecto o actividad…</option>' + grp('Proyectos en curso', ps.map(p => `<option value="p:${esc(p.id)}">${esc(p.nombre)} · ${esc(p.codigo || 'sin código')}</option>`)) + grp('Otras actividades', cats.map(c => `<option value="c:${esc(c.id)}">${esc(c.nombre)}</option>`));
+}
+
+/* ----- tareas ----- */
+function hoyMisTareas() {
+  const u = respKey(getUser());
+  const L = DB.tareas.filter(t => isOpen(t) && (!u || respKey(canonResp(t.resp)) === u) && IX.proj.get(t.proyectoId) && isAct(IX.proj.get(t.proyectoId)));
+  const hoy = hToday();
+  return L.sort((a, b) => (HY_NEW.has(b.id) - HY_NEW.has(a.id)) || (a.estado === 'doing' ? 0 : 1) - (b.estado === 'doing' ? 0 : 1) || prioPeso(a.prioridad) - prioPeso(b.prioridad) || (a.limite || '9999').localeCompare(b.limite || '9999'));
+}
+function hoyAddTask(titleEl) {
+  const f = titleEl.closest('.hy-add'), titulo = titleEl.value.trim(), pid = f.querySelector('[data-hyp-sel]').value, pr = f.querySelector('[data-hyp-prio]').value;
+  if (!titulo) { titleEl.focus(); toast('Escribe qué hay que hacer.', 'err'); return; }
+  const p = IX.proj.get(pid); if (!p) { toast('Elige el proyecto de la tarea.', 'err'); return; }
+  if (!canEdit()) { toast(MSG_RO, 'err'); return; }
+  needUser(() => {
+    const cu = canonResp(getUser()), rl = DB.maestros.responsables || [];
+    const rec = { id: uid(), creado: nowISO(), cerrado: '', archivado: '', origen: 'app', creadoPor: getUser() || MIN_USER, historial: [], proyectoId: pid, titulo, resp: rl.some(r => r.nombre === cu) ? cu : (canonResp(p.pm) || ''), prioridad: pr, faseId: (faseParaTarea(p) || {}).id || '', limite: '', notas: '', estado: 'todo', anulada: false };
+    logMove(rec, '', 'todo'); DB.tareas.push(rec); placeIfManual(rec); reindex(); reabrirFaseDe(rec); touchProject(pid); reindex(); saveSoon();
+    HY_PROY = pid; HY_NEW.add(rec.id); renderAll(); toast(`Tarea creada en To-Do: «${clip(titulo, 40)}».`);
+    const n = $('[data-hyt]'); if (n) n.focus();
+  });
+}
+
+/* ----- pantalla ----- */
+function renderHoy() {
+  const el = $('#v-hoy'); if (!el) return;
+  if (!DB.proyectos.length) { el.innerHTML = emptyHero(); return; }
+  const user = getUser(), hoy = hToday(), mine = swSoloMios(), S = swState(mine), w = canEdit();
+  const dis = w ? '' : ' disabled';
+  /* tarjetas resumen */
+  const L = user ? hLines(user, hoy, hoy) : [], hs = hStat(L, hoy), tareas = hoyMisTareas(), enc = tareas.filter(t => t.estado === 'doing').length, venc = tareas.filter(t => t.limite && t.limite < hoy).length;
+  const pctR = S.total ? Math.round(S.hechos / S.total * 100) : 0, pctH = hs.meta ? Math.min(100, Math.round(hs.tot / hs.meta * 100)) : 0;
+  const kp = (id, cls, big, small, bar, msg) => `<button type="button" class="hy-k ${cls}" data-hy="go" data-t="${id}"><span class="hy-kb">${big}<small>${small}</small></span>${bar != null ? `<span class="hy-kbar"><i style="width:${bar}%"></i></span>` : ''}<span class="hy-km">${esc(msg)}</span></button>`;
+  const kRev = kp('hy-rev', !S.total ? 'wait' : !S.falta ? 'ok' : S.fase === 'tarde' ? 'late' : S.fase === 'hoy' ? 'due' : 'wait', S.hechos, `de ${S.total} proyectos actualizados`, pctR,
+    !S.total ? 'Sin proyectos en curso' : !S.falta ? 'Revisión de la semana completa' : S.fase === 'tarde' ? `Atrasada: tocaba el ${swDiaN(S.due)}` : S.fase === 'hoy' ? 'Hoy toca la revisión' : `Toca el ${swDiaN(S.due)}`);
+  const kHrs = kp('hy-hrs', !hs.meta ? 'wait' : hs.k === 'ok' ? 'ok' : hs.k === 'excede' ? 'late' : 'due', hfmt(hs.tot), `/ ${hfmt(hs.meta)} h hoy`, pctH, hs.meta ? hs.txt : 'Día no laborable');
+  const kTsk = kp('hy-tsk', venc ? 'late' : 'wait', tareas.length, `${plural(tareas.length, 'tarea abierta', 'tareas abiertas')}`, null, tareas.length ? `${enc} en curso${venc ? ` · ${venc} ${plural(venc, 'vencida', 'vencidas')}` : ''}` : 'Nada pendiente');
+  /* revisión semanal */
+  const row = ({ p, r, hecho }) => {
+    const d = D(p), dirty = HY_DIRTY.has(p.id), compact = ['xs', 'sm'].includes(HOST.getAttribute('data-w')), showF = !compact || HY_OPEN.has(p.id);
+    const f = (lbl, ctl, cls = '') => `<label class="hy-f ${cls}"><span>${lbl}</span>${ctl}</label>`;
+    const est = `<select data-hyp="estado" data-pid="${esc(p.id)}"${dis}>${hoyEstados(p).map(n => `<option${n === p.estado ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+    return `<li class="hy-r${hecho ? ' done' : ''}" data-pid="${esc(p.id)}">
+      <div class="hy-rh"><div class="hy-rn"><button type="button" class="nm-b" data-open="${esc(p.id)}">${esc(p.nombre)}</button><small>${esc(p.codigo || 'sin código')} · ${esc(p.empresa || 'sin empresa')} · <span class="fase ${faseLetter(d.fase)}">${esc(p.etapa || '—')}</span> · PM ${esc(p.pm || '—')}</small></div>
+        <div class="hy-ru">${semHTML(d.sa, typeof d.dias === 'number' ? d.dias + ' d' : (d.dias === 'Sin fecha' ? 'sin fecha' : ''))}${hecho ? `<span class="sw-chip ok" title="${esc(r.por + ' · ' + fmtDT(r.cuando))}">Hecho · ${esc(swHM(r.cuando))}</span>` : ''}</div>
+        ${compact ? `<button type="button" class="btn hy-ed" data-hy="edit" data-pid="${esc(p.id)}" aria-expanded="${showF}">${showF ? 'Ocultar datos' : 'Editar datos'}</button>` : ''}
+        <button type="button" class="btn ${!hecho && dirty ? 'pri' : ''} hy-ok" data-hy="${hecho ? 'undo' : 'ok'}" data-pid="${esc(p.id)}"${dis}>${hecho ? 'Deshacer' : dirty ? '✓ Listo' : '✓ Sin novedades'}</button></div>
+      ${showF ? `<div class="hy-fs">${f('Estado', est)}${f('Asignación %', `<input type="text" inputmode="decimal" data-hyp="asignacion" data-pid="${esc(p.id)}" value="${esc(hoyPct(p))}" placeholder="—"${dis}>`, 'hy-n')}
+        ${f('Compromiso', `<input type="date" data-hyp="fechaCompromiso" data-pid="${esc(p.id)}" value="${esc(p.fechaCompromiso || '')}"${dis}>`)}
+        ${f('Próximo hito', `<input type="text" data-hyp="proximoHito" data-pid="${esc(p.id)}" value="${esc(p.proximoHito || '')}" placeholder="¿Qué sigue?"${dis}>`, 'hy-w')}
+        ${f('Riesgo / bloqueo', `<input type="text" data-hyp="riesgo" data-pid="${esc(p.id)}" value="${esc(p.riesgo || '')}" placeholder="Ninguno"${dis}>`, 'hy-w')}</div>` : ''}</li>`;
+  };
+  const rev = `<section class="card hy-c" id="hy-rev" aria-labelledby="hy-rev-t"><div class="card-h"><div><h3 id="hy-rev-t">Revisión semanal <span class="badge ${S.falta ? 'cfg' : 'ok'}">${S.falta ? S.falta + ' por actualizar' : 'al día'}</span></h3><p>Semana del ${swRango(S.week)} · cada ${HD[swDia()]}. Edita aquí mismo y pulsa un solo botón por proyecto.</p></div>
+      <div class="hy-tools"><label class="chk-l"><input type="checkbox" data-swsel="mine"${mine ? ' checked' : ''}${user ? '' : ' disabled'}> Solo mis proyectos</label>${S.falta > 1 ? `<button type="button" class="btn sm" data-hy="bulk"${dis}>Todo sin novedades (${S.falta})</button>` : ''}</div></div>
+    ${S.items.length ? `<ul class="hy-rl">${[...S.items].sort((a, b) => (a.hecho - b.hecho) || ((a.p.num || 0) - (b.p.num || 0))).map(row).join('')}</ul>` : `<p class="muted" style="margin:0">No hay proyectos en curso${mine ? ' a tu nombre' : ''}.</p>`}</section>`;
+  /* horas */
+  const rem = hr1(hs.meta - hs.tot), hw = hCanWrite();
+  const hl = L.map(h => { const t = hTgt(h); return `<li class="hy-hl"><span class="hy-hn"><span class="hrs-k${t.cat ? ' cat' : ''}">${esc(t.cat ? 'Actividad' : (t.cod || 'sin código'))}</span> ${esc(t.nom)}</span>
+      <label class="hy-hh"><span class="sr">Horas de ${esc(t.nom)}</span><input type="text" inputmode="decimal" data-hyh="${esc(h.id)}" data-f="h" value="${esc(hfmt(h.horas))}"${hw ? '' : ' disabled'}><span aria-hidden="true">h</span></label>
+      <label class="hy-hm"><span class="sr">Motivo de ${esc(t.nom)}</span><input type="text" data-hyh="${esc(h.id)}" data-f="m" value="${esc(h.motivo || '')}" placeholder="¿Qué hiciste?"${hw ? '' : ' disabled'}></label>
+      <button type="button" class="btn sm ghost" data-hy="hdel" data-id="${esc(h.id)}" aria-label="Quitar ${esc(t.nom)}"${hw ? '' : ' disabled'}>×</button></li>`; }).join('');
+  const auto = hs.meta && rem > HRS_TOL ? `<button type="button" class="btn pri" data-hy="hauto"${hw ? '' : ' disabled'}>${L.length ? `Repartir lo que falta (${hfmt(rem)} h)` : `Registrar mi día (${hfmt(hs.meta)} h)`}</button>` : '';
+  const old = HF; HF = hoy; let asg = ''; try { asg = user ? hrsAsig(user) : ''; } catch (e) { LOG('hoy asg', e); } HF = old;
+  const hrs = `<section class="card hy-c" id="hy-hrs" aria-labelledby="hy-hrs-t"><div class="card-h"><div><h3 id="hy-hrs-t">Horas de hoy · ${HD[hDow(hoy)]} ${fmtDS(hoy)}</h3><p>${user ? esc(hs.meta ? hs.txt : 'Hoy no se exige registro.') : 'Define tu usuario (arriba) para registrar horas.'}${hs.meta ? ' El reparto usa el % de asignación de cada proyecto y lo que moviste en el tablero.' : ''}</p></div>
+      <div class="hy-tools">${auto}<button type="button" class="btn sm" data-view="hrs">Ver período y control →</button></div></div>
+    ${hs.meta ? `<div class="hy-hb"><div class="hrs-bar" role="progressbar" aria-label="Horas registradas hoy" aria-valuemin="0" aria-valuemax="${hs.meta}" aria-valuenow="${hs.tot}"><i style="width:${pctH}%"></i></div><b>${hfmt(hs.tot)} / ${hfmt(hs.meta)} h</b></div>` : ''}
+    ${L.length ? `<ul class="hy-hls">${hl}</ul>` : ''}
+    ${user && hw ? `<div class="hy-ha"><select data-hyadd aria-label="Agregar proyecto o actividad al registro de hoy">${hoyHorasOpts(user, hoy)}</select></div>` : ''}</section>${asg}`;
+  /* tareas */
+  const act = DB.proyectos.filter(isAct).sort((a, b) => (swMine(b) - swMine(a)) || ((a.num || 0) - (b.num || 0)));
+  if (!act.some(p => p.id === HY_PROY)) HY_PROY = (act[0] || {}).id || '';
+  const prios = (DB.maestros.prioridades || []).filter(p => p.activo !== false), pdef = (prios[1] || prios[0] || {}).nombre || '';
+  const tl = tareas.slice(0, 8).map(t => { const p = IX.proj.get(t.proyectoId), late = t.limite && t.limite < hoy;
+    return `<li class="hy-t${t.estado === 'doing' ? ' doing' : ''}"><button type="button" class="hy-tc" data-hy="tdone" data-tid="${esc(t.id)}" aria-label="Marcar como hecha: ${esc(t.titulo)}"${dis}></button>
+      <div class="hy-tb"><button type="button" class="nm-b" data-open-task="${esc(t.id)}">${esc(t.titulo)}</button><small>${esc(clip(p.nombre, 40))}${t.limite ? ` · <span class="${late ? 'hy-late' : ''}">límite ${fmtDS(t.limite)}</span>` : ''}</small></div>
+      <span class="pchip" style="--pc:${prioColor(t.prioridad)}">${esc(t.prioridad || '—')}</span>
+      ${t.estado === 'todo' ? `<button type="button" class="btn sm" data-hy="tnext" data-tid="${esc(t.id)}"${dis}>▶ En curso</button>` : '<span class="hy-tg">En curso</span>'}</li>`; }).join('');
+  const tsk = `<section class="card hy-c" id="hy-tsk" aria-labelledby="hy-tsk-t"><div class="card-h"><div><h3 id="hy-tsk-t">Mis tareas <span class="badge cfg">${tareas.length}</span></h3><p>${user ? 'Las abiertas a tu nombre, primero las que ya están en curso.' : 'Define tu usuario para ver solo las tuyas.'}</p></div><div class="hy-tools"><button type="button" class="btn sm" data-view="tab">Ver tablero completo →</button></div></div>
+    <div class="hy-add"><label class="sr" for="hy-p">Proyecto de la nueva tarea</label><select id="hy-p" data-hyp-sel${dis}>${act.map(p => `<option value="${esc(p.id)}"${p.id === HY_PROY ? ' selected' : ''}>${esc(clip(p.nombre, 44))}</option>`).join('')}</select>
+      <label class="sr" for="hy-t">Nueva tarea</label><input id="hy-t" type="text" data-hyt placeholder="Nueva tarea… escribe y pulsa Enter" maxlength="200" autocomplete="off"${dis}>
+      <label class="sr" for="hy-pr">Prioridad</label><select id="hy-pr" data-hyp-prio${dis}>${prios.map(p => `<option${p.nombre === pdef ? ' selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select>
+      <button type="button" class="btn pri" data-hy="tadd"${dis}>+ Crear</button></div>
+    ${tl ? `<ul class="hy-tl">${tl}</ul>${tareas.length > 8 ? `<p class="muted" style="margin:8px 2px 0;font-size:12.5px">Y ${tareas.length - 8} más en el tablero.</p>` : ''}` : '<p class="muted" style="margin:8px 2px 0">No tienes tareas abiertas. Crea una arriba.</p>'}</section>`;
+  const sal = user ? `Hola, ${esc(user.split(' ')[0])}` : 'Hoy';
+  el.innerHTML = `<div class="tools"><h2>${sal}</h2><span class="muted">${HD[hDow(hoy)]} ${fmtD(hoy)}</span></div>
+    <div class="hy-ks">${kRev}${kHrs}${kTsk}</div>${rev}${hrs}${tsk}`;
+}
+/* acciones (clic) */
+function hoyAct(b) {
+  const a = b.dataset.hy;
+  if (a === 'go') { const t = $('#' + b.dataset.t); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+  if (a === 'ok') hoyListo(b.dataset.pid, true); else if (a === 'undo') hoyListo(b.dataset.pid, false);
+  else if (a === 'edit') { const id = b.dataset.pid; HY_OPEN.has(id) ? HY_OPEN.delete(id) : HY_OPEN.add(id); renderHoy(); const n = $(`[data-hy=edit][data-pid="${CSSq(id)}"]`); if (n) n.focus(); }
+  else if (a === 'bulk') hoyBulk();
+  else if (a === 'hauto') hoyHorasAuto(); else if (a === 'hdel') hoyHorasDel(b.dataset.id);
+  else if (a === 'tadd') hoyAddTask($('[data-hyt]'));
+  else if (a === 'tnext') moveTask(b.dataset.tid, 'doing');
+  else if (a === 'tdone') moveTask(b.dataset.tid, 'done');
+}
+function wireHoy() {
+  listen(ROOT, 'keydown', e => { const t = e.target; if (e.key === 'Enter' && t.matches && t.matches('[data-hyt]')) { e.preventDefault(); hoyAddTask(t); } else if (e.key === 'Enter' && t.matches && t.matches('[data-hyp],[data-hyh]') && t.tagName === 'INPUT') { t.blur(); } });
+  listen(ROOT, 'change', e => {
+    const t = e.target; if (!t.matches) return;
+    if (t.matches('[data-hyp]')) hoyProjSet(t);
+    else if (t.matches('[data-hyh]')) hoyHorasSet(t);
+    else if (t.matches('[data-hyadd]')) { hoyHorasAdd(t.value); }
+    else if (t.matches('[data-hyp-sel]')) HY_PROY = t.value;
+  });
+}
+
+/* ----- alta rápida de proyecto: lo esencial en un paso; el resto se completa después con el formulario completo ----- */
+function quickProject() {
+  if (!canEdit()) { toast(MSG_RO, 'err'); return; }
+  needUser(() => {
+    const M = DB.maestros, u = getUser(), pms = (M.pm || []).filter(r => r.activo !== false), prio = (M.prioridades || []).filter(r => r.activo !== false), emp = (M.empresas || []).filter(r => r.activo !== false);
+    const opt = (L, sel) => L.map(n => `<option${n === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+    const pdef = (prio[1] || prio[0] || {}).nombre || '', pmd = pms.some(r => r.nombre === u) ? u : '';
+    openDlg(`<form id="qform" class="pf dlg-in" novalidate><div class="dh"><div class="dh-t"><h3>Nuevo proyecto</h3><p class="dh-s">Solo lo esencial. Etapas, personas y enlaces se completan después.</p></div><button type="button" class="x" data-dlg="close" aria-label="Cerrar">×</button></div>
+      <div class="db"><p class="fmsg" role="alert" hidden></p><div class="fgrid">
+        ${fld('Nombre *', '<input type="text" name="nombre" required maxlength="200" autocomplete="off">', 'w2')}
+        ${fld('Empresa', `<select name="empresa"><option value="">— Sin definir —</option>${opt(emp.map(r => r.nombre))}</select>`)}
+        ${fld('Prioridad', `<select name="prioridad">${opt(prio.map(r => r.nombre), pdef)}</select>`)}
+        ${fld('PM (líder de proyecto)', `<select name="pm"><option value="">— Sin definir —</option>${opt(pms.map(r => r.nombre), pmd)}</select>`)}
+        ${fld('Asignación (%)', '<input type="text" name="asignacion" inputmode="decimal" placeholder="Ej. 20">', '', 'Tu % de dedicación al proyecto (opcional).')}</div></div>
+      <div class="df"><span class="sp"></span><button type="button" class="btn" data-dlg="close">Cancelar</button><button type="button" class="btn" data-qp="more">Crear y completar detalles</button><button type="submit" class="btn pri">Crear proyecto</button></div></form>`, 'sm');
+    const f = $('#qform'); let more = false;
+    const make = () => {
+      clearErrors(f); const v = n => f.elements[n].value.trim(), nombre = v('nombre');
+      if (!nombre) return fieldError(f, f.elements.nombre, 'El nombre del proyecto es obligatorio.');
+      let asig = null; if (v('asignacion') !== '') { const n = parseFloat(v('asignacion').replace(',', '.')); if (isNaN(n) || n < 0 || n > 100) return fieldError(f, f.elements.asignacion, 'La asignación debe estar entre 0 y 100 %.'); asig = n / 100; }
+      const p = { id: uid(), num: Math.max(0, ...DB.proyectos.map(x => x.num || 0)) + 1, nombre, codigo: '', codIdea: '', urlIdea: '', codIni: '', urlIni: '', codProy: '', urlProy: '', empresa: v('empresa'), nivel: respDefault(DB), asignacion: asig, estado: (M.estados.find(e => e.tipo === 'activo') || {}).nombre || '', prioridad: v('prioridad'), actualizado: CORTE, actualizadoPor: u, etapa: '', proximoHito: '', fechaCompromiso: '', riesgo: '', pm: v('pm'), comentario: '', jp: '', sponsors: [], keyUsers: [], proveedor: '', cronogramaProv: '', codigoUrl: '', cronogramaUrl: '', cronogramaProvUrl: '', fases: [], inicio: CORTE, tareaTxt: '', cerradosTxt: '' };
+      try { syncCodigo(p); } catch (e) { /* sin código todavía */ }
+      DB.proyectos.push(p); reindex(); saveSoon(); closeDlg(true); renderAll(); toast('Proyecto creado.');
+      return p;
+    };
+    f.onsubmit = e => { e.preventDefault(); make(); };
+    f.querySelector('[data-qp=more]').onclick = () => { const p = make(); if (p) setTimeout(() => openProject(p.id), 0); };
+    setTimeout(() => f.elements.nombre.focus(), 30);
+  });
+}
+
 function renderBanner() {
   const b = $('#banner'); if (!b) return;
   const it = (cls, role, body, btns) => `<div class="bn ${cls}" role="${role}"><div class="bn-t">${body}</div>${btns ? `<div class="bn-b">${btns}</div>` : ''}</div>`;
@@ -6199,6 +6493,16 @@ function stopSync() { DESTROYED = true; clearTimeout(saveT); clearTimeout(pendT)
 /* =====================================================================
    Arranque: marcado, eventos, adaptación al ancho del contenedor y datos iniciales
    ===================================================================== */
+/* v18: la navegación se organiza por tarea (no por tabla de datos). Las vistas son las mismas; solo cambia cómo se llega a ellas. */
+const SPACES = [
+  { k: 'hoy', l: 'Hoy', v: [['hoy', 'Hoy']] },
+  { k: 'pro', l: 'Proyectos', v: [['pro', 'Lista'], ['tab', 'Tablero de tareas']] },
+  { k: 'eqp', l: 'Equipo', v: [['org', 'Organigrama'], ['hrs', 'Horas']] },
+  { k: 'rpt', l: 'Reportes', v: [['res', 'Resumen'], ['rep', 'Reporte por proyecto']] },
+  { k: 'cfg', l: 'Ajustes', v: [['mae', 'Maestros']] }
+];
+const spaceOf = v => v === 'sem' ? SPACES[0] : (SPACES.find(x => x.v.some(y => y[0] === v)) || SPACES[0]);
+const spaceLast = sp => { const l = (PREFS.spaceLast || {})[sp.k]; return sp.v.some(y => y[0] === l) ? l : sp.v[0][0]; };
 const SVG_USER = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="5.5" r="2.7"/><path d="M2.8 14c.6-2.6 2.6-4 5.2-4s4.6 1.4 5.2 4"/></svg>';
 const SVG_LOAD = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 11V2m0 0L4.5 5.5M8 2l3.5 3.5M2 10v3.5h12V10"/></svg>';
 const SVG_HELP = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M6.2 6.3a1.9 1.9 0 1 1 2.7 1.7c-.6.3-.9.7-.9 1.4M8 11.6v.1"/></svg>';
@@ -6216,15 +6520,9 @@ const APP_HTML = `<button type="button" class="skip" data-act="skip">Saltar al c
 </div></header>
 <div class="sticky">
   <nav class="nav" aria-label="Secciones"><div class="nav-in">
-    <button type="button" data-view="res" aria-current="page">Resumen</button>
-    <button type="button" data-view="tab">Tablero<span class="lg-only"> de tareas</span><span class="cnt" id="cnt-tab" hidden></span></button>
-    <button type="button" data-view="pro">Proyectos<span class="cnt" id="cnt-pro" hidden></span></button>
-    <button type="button" data-view="rep">Reporte<span class="lg-only"> por proyecto</span></button>
-    <button type="button" data-view="sem">Revisión<span class="lg-only"> semanal</span><span class="cnt" id="cnt-sem" hidden></span></button>
-    <button type="button" data-view="hrs">Horas</button>
-    <button type="button" data-view="org">Organigrama</button>
-    <button type="button" data-view="mae">Maestros</button>
+    ${SPACES.map(x => `<button type="button" data-space="${x.k}" data-view="${x.v[0][0]}">${x.l}<span class="cnt" id="cnt-${x.k}" hidden></span></button>`).join('')}
   </div></nav>
+  <div class="subnav" id="subnav" hidden></div>
   <div class="fbar" id="fbar" data-fopen="0" role="search" aria-label="Buscar y filtrar"><div class="fbar-in">
     <button type="button" class="btn sm fbar-t" id="btn-fbar" data-act="fbar" aria-expanded="false" aria-controls="fbar-ctl">Filtros<span id="fbar-n"></span> ▾</button>
     <div id="chips" class="chips"></div><span class="sp"></span>
@@ -6237,7 +6535,8 @@ const APP_HTML = `<button type="button" class="skip" data-act="skip">Saltar al c
 </div>
 <div id="banner" class="banners" hidden></div>
 <main id="main" tabindex="-1" aria-label="Contenido">
-  <section class="view on" id="v-res" aria-label="Resumen"></section>
+  <section class="view on" id="v-hoy" aria-label="Hoy"></section>
+  <section class="view" id="v-res" aria-label="Resumen"></section>
   <section class="view" id="v-tab" aria-label="Tablero de tareas"></section>
   <section class="view" id="v-pro" aria-label="Proyectos"></section>
   <section class="view" id="v-rep" aria-label="Reporte por proyecto"></section>
@@ -6271,7 +6570,7 @@ else listen(window, 'resize', () => setWidth(HOST.getBoundingClientRect().width 
 });
 wireCardDrag();
 wireColDrag();
-wireRepDrag(); wireOrgDrag();
+wireRepDrag(); wireOrgDrag(); wireHoy();
 swWatch();
 /* tooltips: solo con puntero fino; con teclado al enfocar */
 listen(ROOT, 'mouseover', e => { if (isCoarse()) return; const el = e.target.closest && e.target.closest('[data-tip]'); if (el) showTip(el, e.clientX, e.clientY); });
@@ -6294,7 +6593,8 @@ wireSync();
 DB = emptyDB();
 {
   const hv = (location.hash || '').slice(1);
-  VIEW = (!IS_HOSTID && VIEWS[hv]) ? hv : (VIEWS[PREFS.view] ? PREFS.view : 'res');
+  if (!PREFS.nav18) { PREFS.nav18 = 1; PREFS.view = 'hoy'; savePrefs(); }      // v18: la primera vez con la navegación nueva se entra por «Hoy»
+  VIEW = (!IS_HOSTID && VIEWS[hv]) ? hv : (VIEWS[PREFS.view] ? PREFS.view : 'hoy');
   $('#corte').value = CORTE;
   setView(VIEW, true);
 }
