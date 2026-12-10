@@ -43,6 +43,56 @@
 .imp-sub{display:grid;gap:4px;padding:8px 0 8px 14px;border-bottom:1px solid var(--line)}
 .imp-sub small{margin-top:4px}
 :host([data-w="sm"]) .imp-row{grid-template-columns:minmax(0,1fr)}
+
+/* ---- Asignación por perfil ---- */
+.toast.warn{background:#7a5300}
+.asg-c{margin-bottom:12px;align-items:stretch}.asg-c>*,.asg-d>*,.asg-k>*{align-self:stretch;max-width:100%}
+.asg-t td.r,.asg-t th.r{white-space:nowrap}
+.asg-l{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));width:100%}
+.asg-c b,.asg-k b,.asg-sp b{font-size:inherit}.asg-h b{font-size:14.5px;line-height:1.25}
+.asg-i{border:1px solid var(--line);border-left:6px solid var(--line-2);border-radius:10px;padding:10px 14px;background:var(--surface-2)}
+.asg-i.asg-ok{border-left-color:var(--good)}.asg-i.asg-cerca{border-left-color:var(--warn)}.asg-i.asg-excede{border-left-color:var(--crit);background:#fdf3f3}
+.asg-h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.asg-p,.asg-n,.asg-w,.asg-o{margin:4px 0 0;font-size:13px}
+.asg-p{color:var(--ink-2)}.asg-w{color:var(--crit-ink);font-weight:600}.asg-o{margin-top:10px}
+.asg-bar{height:9px;background:var(--b100);border-radius:5px;margin:7px 0 2px;overflow:hidden}
+.asg-bar i{display:block;height:100%;border-radius:0 5px 5px 0;background:var(--good);transition:width .25s}
+.asg-i.asg-cerca .asg-bar i{background:#b07a00}.asg-i.asg-excede .asg-bar i{background:var(--crit)}
+.asg-chip{display:inline-block;font-size:12px;font-weight:650;padding:2px 9px;border-radius:999px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);white-space:nowrap;margin-left:6px}
+.asg-h .asg-chip{margin-left:auto}
+.asg-chip.asg-ok{background:#e6f5e6;border-color:#a9d8a9;color:var(--good-ink)}
+.asg-chip.asg-cerca{background:#fdf0cf;border-color:#f5d98a;color:var(--warn-ink)}
+.asg-chip.asg-excede{background:#fbe3e3;border-color:#eaa3a3;color:var(--crit-ink)}
+td .asg-chip{display:block;width:max-content;margin:3px 0 0}
+.asg-sl{display:block;margin-top:4px}.asg-sl select{max-width:100%;border:1px solid var(--line-2);border-radius:7px;padding:4px 8px;background:#fff;font-size:12.5px;min-height:32px}
+.asg-k{margin-bottom:12px}.asg-k .stat3>div{border-left:5px solid var(--line-2);padding-left:12px}
+.asg-k .asg-excede{border-left-color:var(--crit)}.asg-k .asg-cerca{border-left-color:var(--warn)}.asg-k .asg-ok{border-left-color:var(--good)}
+.asg-t tr.asg-excede>td{background:#fdf3f3}
+.asg-by{display:block;font-weight:400;color:var(--ink-3);font-size:11.5px}
+.asg-hist{display:inline-flex;gap:3px}.asg-hist i{font-style:normal;font-size:11.5px;min-width:30px;text-align:center;padding:2px 4px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-3)}
+.asg-hist i.asg-ok{background:#e6f5e6;border-color:#a9d8a9;color:var(--good-ink)}.asg-hist i.asg-cerca{background:#fdf0cf;border-color:#f5d98a;color:var(--warn-ink)}.asg-hist i.asg-excede{background:#fbe3e3;border-color:#eaa3a3;color:var(--crit-ink)}
+.asg-sp{margin:0;padding-left:18px;font-size:13px}
+.asg-d{margin-top:12px;padding:12px 16px}.asg-d summary{cursor:pointer;min-height:34px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+/* pestaña del proyecto */
+.asg-rows{display:grid;gap:10px;margin:10px 0}
+.asg-r{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface-2);display:grid;gap:8px}
+.asg-r.lid{border-left:6px solid var(--b500)}
+.asg-r1{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto auto;gap:8px 14px;align-items:center}
+.asg-pf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}.asg-pf select{min-width:0;max-width:100%}
+.asg-pct{display:flex;gap:6px;align-items:center}.asg-pct input{width:84px;border:1px solid var(--line-2);border-radius:8px;padding:7px 9px;min-height:36px;background:#fff}.asg-pct small{color:var(--ink-3)}
+.asg-cap{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.asg-pe{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.asg-pc{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--b200);background:var(--b100);color:var(--b700);border-radius:999px;padding:3px 6px 3px 11px;font-size:13px}
+.asg-pc small{font-size:10.5px;font-weight:700;background:var(--b500);color:#fff;border-radius:4px;padding:1px 5px}.asg-pc.fx{padding-right:8px}
+.asg-pc button{border:0;background:none;font-size:16px;line-height:1;min-width:26px;min-height:26px;color:var(--b700);cursor:pointer;border-radius:50%}
+.asg-in,.asg-nota{border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;min-height:36px;background:#fff;min-width:0}.asg-in{flex:1 1 180px}.asg-nota{width:100%}
+.asg-add{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.asg-pf select{border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;min-height:36px;background:#fff;font:inherit;color:var(--ink)}
+@media (pointer:coarse),(hover:none),(max-width:1100px){.asg-r .btn,.asg-add .btn,.asg-in,.asg-nota,.asg-pct input,.asg-pf select,.asg-sl select{min-height:44px}.asg-pc button{min-width:36px;min-height:36px}.asg-hist i{min-height:30px;display:inline-flex;align-items:center;justify-content:center}}
+@media (max-width:720px){.asg-r1{grid-template-columns:1fr 1fr}.asg-pf{grid-column:1/-1}.asg-pf select{width:100%}.asg-pe .asg-in{flex:1 1 100%}}
+/* ---- Uso sin conexión ---- */
+.off-r{display:grid;gap:2px;padding:9px 12px;border-left:5px solid var(--good);background:var(--surface-2);border-radius:8px;margin-bottom:8px}
+.off-r.warn{border-left-color:var(--warn)}.off-r b{font-size:13px;color:var(--ink)}.off-r span{font-size:13.5px;color:var(--ink-2)}
 </script>
 <script id="app-logo" type="text/plain">data:image/png;base64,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</script>
 <script>
@@ -139,7 +189,8 @@ const sum = (arr, f) => arr.reduce((s, x) => s + (f(x) || 0), 0);
 let CORTE = isoDate(new Date());      // fecha de corte (por defecto, hoy)
 
 /* ---------- constantes de dominio ---------- */
-const DEFAULT_PARAMS = { diasAlerta: 3, umbralRojo: 0.2, umbralNaranja: 0.1, umbralAmbar: 0.05, autoActualizar: true, horasDia: 9.6, diaRevision: 3 };
+const DEFAULT_PARAMS = { diasAlerta: 3, umbralRojo: 0.2, umbralNaranja: 0.1, umbralAmbar: 0.05, autoActualizar: true, horasDia: 9.6, diaRevision: 3, horasSemana: 48 };
+const PF_LIDER = 'pf-lider';     // perfil «Líder de proyecto»: su % es el «Asignación (%)» del proyecto
 const TASK_COLORS = { todo: '#d96f1e', doing: '#7b61d9', done: '#1b9e77', archived: '#8a8da6' };   // por defecto; se configuran en Maestros › Estados de tarea
 const TSTAT = [
   { k: 'todo', l: 'To-Do', c: 'var(--t-todo)', hex: TASK_COLORS.todo },
@@ -197,6 +248,12 @@ const DB_VERSION = 6;
 let DB = null, IX = {}, CACHE = new WeakMap();
 
 /* Actividades que no son proyecto (registro de horas). Ids fijos: dos sesiones que las siembran a la vez no las duplican al fusionar. */
+/* Perfiles de asignación (puestos): el % de asignación es del PERFIL, no de la persona. Ids fijos para no duplicar al fusionar. [clave, nombre, controla] */
+function seedPerfiles() {
+  return [['lider', 'Líder de proyecto', true], ['jefe', 'Jefe de proyecto', false], ['ltec', 'Líder técnico', false], ['jan', 'Jefe de analítica', false], ['arq', 'Arquitecto', false],
+    ['asap', 'Analista SAP', false], ['abap', 'Programador ABAP', false], ['full', 'Programador full stack', false], ['anal', 'Analista de datos', false]]
+    .map(([k, nombre, controla]) => ({ id: 'pf-' + k, nombre, controla, activo: true }));
+}
 function seedCategoriasHoras() {
   return [['cap', 'Capacitación'], ['reu', 'Reunión'], ['pre', 'Presentación de estados'], ['otr', 'Otros']].map(([k, nombre]) => ({ id: 'ch-' + k, nombre, codigo: 'NNXXA00001', activo: true }));
 }
@@ -240,9 +297,20 @@ function seedFeriados() {
 function emptyDB() {
   return {
     v: DB_VERSION, updatedAt: null, fuente: '', cargadoEn: null, proyectos: [], tareas: [], horas: [], revisiones: [],
-    maestros: { empresas: [], estados: [], prioridades: [], niveles: seedNiveles(), jp: [], pm: [], responsables: [], etapas: [], estadosTarea: [], categoriasHoras: seedCategoriasHoras(), organigrama: seedOrganigrama(), feriados: seedFeriados() },
+    maestros: { empresas: [], estados: [], prioridades: [], niveles: seedNiveles(), jp: [], pm: [], responsables: [], etapas: [], estadosTarea: [], categoriasHoras: seedCategoriasHoras(), organigrama: seedOrganigrama(), perfiles: seedPerfiles(), feriados: seedFeriados() },
     parametros: { ...DEFAULT_PARAMS }, framework: []
   };
+}
+/* limpia p.asignaciones: [{ id, perfilId, pct (0–100 | null), personas:[nombres], nota }] */
+function asgClean(p) {
+  if (!('asignaciones' in p)) return;
+  const seen = new Set();
+  p.asignaciones = (Array.isArray(p.asignaciones) ? p.asignaciones : []).filter(a => a && a.perfilId).map(a => {
+    let id = a.id || uid(); while (seen.has(id)) id = uid(); seen.add(id);
+    const pct = a.pct === '' || a.pct == null ? null : +a.pct, ps = [], k = new Set();
+    (Array.isArray(a.personas) ? a.personas : []).forEach(n => { const t = String(n || '').trim().replace(/\s+/g, ' '); if (t && !k.has(norm(t))) { k.add(norm(t)); ps.push(t); } });
+    return { id, perfilId: String(a.perfilId), pct: pct != null && isFinite(pct) && pct >= 0 && pct <= 100 ? pct : null, personas: ps, nota: String(a.nota || '').trim() };
+  });
 }
 function normalizeDB(d) {
   const b = emptyDB();
@@ -250,12 +318,14 @@ function normalizeDB(d) {
   o.maestros = Object.assign({}, b.maestros, (d && d.maestros) || {});   // los maestros que falten (versiones anteriores) arrancan con sus valores iniciales
   o.parametros = Object.assign({ ...DEFAULT_PARAMS }, (d && d.parametros) || {});
   o.proyectos = (o.proyectos || []).map(p => Object.assign({ id: uid() }, p));
+  o.proyectos.forEach(asgClean);
   o.tareas = (o.tareas || []).map(t => Object.assign({ id: uid() }, t));
   o.framework = o.framework || [];
   o.horas = (o.horas || []).map(h => Object.assign({ id: uid() }, h));
   o.revisiones = (Array.isArray(o.revisiones) ? o.revisiones : []).filter(r => r && r.sem && r.proyectoId).map(r => Object.assign({ id: 'rv-' + r.sem + '-' + r.proyectoId }, r));
   { const dr = o.parametros.diaRevision; if (!Number.isInteger(dr) || dr < 0 || dr > 6) o.parametros.diaRevision = DEFAULT_PARAMS.diaRevision; }
   Object.keys(o.maestros).forEach(k => { o.maestros[k] = (o.maestros[k] || []).map(r => Object.assign({ id: uid(), activo: true }, r)); });
+  if (!o.maestros.perfiles.some(x => x.id === PF_LIDER)) o.maestros.perfiles.unshift(seedPerfiles()[0]);
   migrateDB(o);
   o.v = DB_VERSION;
   ['tablero', 'usuario', 'noInfoTareas'].forEach(k => delete o[k]);     // desde la v4 son preferencias personales (PREFS), no datos compartidos
@@ -955,15 +1025,17 @@ function applyBaseline(res) {
     const fo = faseDe(old, t.faseId), fn = (fo && np.fases.find(f => f.etapa === fo.etapa)) || faseActual(np);
     return Object.assign({}, t, { proyectoId: np.id, faseId: fn ? fn.id : '' });
   }).filter(Boolean);
+  nuevo.proyectos.forEach(np => { const o = prev.proyectos.find(x => x.id === np.id); if (o && Array.isArray(o.asignaciones)) np.asignaciones = JSON.parse(JSON.stringify(o.asignaciones)); });   // la hoja Seguimiento no trae perfiles
   DB = nuevo;
   if (prev.maestros.estadosTarea && prev.maestros.estadosTarea.length) DB.maestros.estadosTarea = prev.maestros.estadosTarea;
   DB.tareas.push(...conservar);
   /* el registro de horas y sus maestros no vienen en el Excel de línea base: se conservan tal cual (las horas ya trabajadas no se pierden aunque el proyecto desaparezca de la línea base) */
-  ['categoriasHoras', 'feriados', 'organigrama'].forEach(k => { if (prev.maestros[k]) DB.maestros[k] = prev.maestros[k]; });
+  ['categoriasHoras', 'feriados', 'organigrama', 'perfiles'].forEach(k => { if (prev.maestros[k]) DB.maestros[k] = prev.maestros[k]; });
   DB.horas = (prev.horas || []).slice();
   DB.revisiones = (prev.revisiones || []).slice();                                  // la revisión semanal tampoco viene en el Excel: se conserva
   if (prev.parametros && Number.isInteger(prev.parametros.diaRevision)) DB.parametros.diaRevision = prev.parametros.diaRevision;
   if (prev.parametros && prev.parametros.horasDia) DB.parametros.horasDia = prev.parametros.horasDia;
+  if (prev.parametros && prev.parametros.horasSemana) DB.parametros.horasSemana = prev.parametros.horasSemana;
   completeMasters(DB, null);
   DB.epoch = uid();                       // nueva línea base: el resto de las sesiones debe adoptarla (no fusionarla)
   DB.updatedAt = nowISO();
@@ -2320,7 +2392,8 @@ const useCount = {
   estadosTarea: r => DB.tareas.filter(t => t.estado === r.k).length,
   etapas: r => DB.proyectos.filter(p => p.etapa === etKey(r)).length,
   categoriasHoras: r => DB.horas.filter(h => h.categoria === r.id).length,
-  feriados: r => DB.horas.filter(h => h.fecha === r.fecha).length
+  feriados: r => DB.horas.filter(h => h.fecha === r.fecha).length,
+  perfiles: r => r.id === PF_LIDER ? DB.proyectos.length : DB.proyectos.filter(p => (p.asignaciones || []).some(a => a.perfilId === r.id)).length
 };
 const MDEF = [
   { k: 'empresas', t: 'Empresas', badge: ['Mantener', ''], desc: 'Grupo de negocio, país y líder TI de cada empresa. Alimenta el mapa y los filtros por empresa.', key: r => r.empresa, cols: [{ k: 'grupo', l: 'Grupo de negocio', dl: 'dl-grupos', half: 1 }, { k: 'pais', l: 'País', dl: 'dl-paises', half: 1 }, { k: 'empresa', l: 'Empresa' }, { k: 'liderTI', l: 'Líder TI' }], blank: { grupo: '', pais: '', empresa: '', liderTI: '' }, useL: 'proy.' },
@@ -2334,10 +2407,11 @@ const MDEF = [
   { k: 'estadosTarea', t: 'Estados de tarea', badge: ['Nuevo', 'new'], fixed: true, desc: 'Secciones del tablero de tareas. Elige el color de cada una y si se muestra en el tablero. Los estados son fijos; el cambio se aplica al instante.', key: r => r.nombre, cols: [{ k: 'nombre', l: 'Estado', ro: true }, { k: 'color', l: 'Color de la sección', type: 'color' }, { k: 'visible', l: 'Visible en el tablero', type: 'bool' }], blank: {}, useL: 'tareas' },
   { k: 'categoriasHoras', t: 'Categorías de horas', badge: ['Nuevo', 'new'], desc: 'Actividades que no son un proyecto (capacitación, reuniones, presentación de estados, otros) para el registro diario de horas. Si renombras una, se actualiza en todo el registro. El código es la clave con la que se registran en la otra aplicación (por defecto NNXXA00001); si lo dejas vacío se usa ese.', key: r => r.nombre, cols: [{ k: 'nombre', l: 'Categoría' }, { k: 'codigo', l: 'Código de registro', half: 1 }], blank: { nombre: '', codigo: 'NNXXA00001' }, useL: 'líneas' },
   { k: 'feriados', t: 'Feriados', badge: ['Nuevo', 'new'], free: true, sortBy: 'fecha', desc: 'Días no laborables además de sábados y domingos: no exigen horas en el registro diario. Vienen cargados los feriados nacionales de Perú 2026–2027; agrega los de tu sede o quita los que no apliquen.', key: r => r.fecha, cols: [{ k: 'fecha', l: 'Fecha', type: 'date', half: 1 }, { k: 'nombre', l: 'Feriado' }], blank: { fecha: '', nombre: '' }, useL: 'líneas' },
+  { k: 'perfiles', t: 'Perfiles de asignación', badge: ['Nuevo', 'new'], desc: 'Puestos del equipo de un proyecto (líder técnico, arquitecto, programador ABAP, analista SAP…). El % de asignación se registra por perfil dentro de cada proyecto (pestaña «Asignación»). Marca «Controlar en horas» para que el registro de horas avise cuando se supere el tope semanal del perfil. El perfil «Líder de proyecto» siempre se controla y su % es el «Asignación (%)» del proyecto.', key: r => r.nombre, cols: [{ k: 'nombre', l: 'Perfil' }, { k: 'controla', l: 'Controlar en horas', type: 'bool' }], blank: { nombre: '', controla: false }, useL: 'proy.' },
   { k: 'parametros', t: 'Parámetros', badge: ['Configuración', 'cfg'], desc: 'Umbrales de alerta y semáforo.', special: true }
 ];
 const useN = (m, r) => m.key(r) ? useCount[m.k](r) : 0;
-const mcount = k => k === 'parametros' ? 7 : DB.maestros[k].length;
+const mcount = k => k === 'parametros' ? 8 : DB.maestros[k].length;
 
 function renderMaestros() {
   const el = $('#v-mae');
@@ -2397,6 +2471,7 @@ function paramsPane(m) {
       <div class="fld"><label for="pr-amb">Umbral ámbar (%)</label><input id="pr-amb" type="number" min="0" max="100" step="1" data-par="umbralAmbar" data-pct="1" value="${Math.round(q.umbralAmbar * 100)}"><small>Por debajo de este valor el semáforo es Verde.</small></div>
       <div class="fld"><label for="pr-auto">Actualizar “Actualizado” al tocar tareas</label><select id="pr-auto" data-par="autoActualizar" data-bool="1"><option value="1"${q.autoActualizar ? ' selected' : ''}>Sí: al crear, mover o cerrar una tarea</option><option value="0"${!q.autoActualizar ? ' selected' : ''}>No: se edita a mano en el proyecto</option></select><small>Evita que un proyecto con tareas al día aparezca sin actualizar.</small></div>
       <div class="fld"><label for="pr-hd">Horas por día laborable</label><input id="pr-hd" type="number" min="0.1" max="24" step="0.1" data-par="horasDia" value="${q.horasDia}"><small>Meta del registro diario de horas (lunes a viernes que no sean feriado).</small></div>
+      <div class="fld"><label for="pr-hs">Horas por semana</label><input id="pr-hs" type="number" min="1" max="168" step="0.5" data-par="horasSemana" value="${q.horasSemana}"><small>Base del tope semanal de cada perfil: % de asignación × estas horas (con 48 h, un 30 % son 14,4 h por semana).</small></div>
       <div class="fld"><label for="pr-dr">Día de la revisión semanal</label><select id="pr-dr" data-par="diaRevision">${[1, 2, 3, 4, 5, 6, 0].map(d => `<option value="${d}"${q.diaRevision === d ? ' selected' : ''}>${HD[d][0].toUpperCase() + HD[d].slice(1)}</option>`).join('')}</select><small>Ese día la aplicación avisa que toca actualizar el estado de ideas, iniciativas y proyectos (pantalla Semanal).</small></div>
     </div><p class="muted" style="font-size:12px;margin:14px 0 0">El Excel traía también “Estado que cierra el proyecto” y “Estado excluido del total”: ahora son el <b>Tipo</b> de cada estado (maestro Estados).</p></div>`;
 }
@@ -2543,10 +2618,11 @@ function paramEdit(inp) {
   const k = inp.dataset.par, q = PAR(); let v;
   if (inp.dataset.bool) v = inp.value === '1'; else { v = parseFloat(inp.value); if (isNaN(v) || v < 0) { toast('Valor no válido.', 'err'); renderMaestros(); return; } if (inp.dataset.pct) v = v / 100; }
   if (k === 'horasDia' && !(v >= 0.1 && v <= 24)) { toast('Las horas por día deben estar entre 0,1 y 24.', 'err'); renderMaestros(); return; }
-  if (k === 'horasDia') v = Math.round(v * 10) / 10;
+  if (k === 'horasSemana' && !(v >= 1 && v <= 168)) { toast('Las horas por semana deben estar entre 1 y 168.', 'err'); renderMaestros(); return; }
+  if (k === 'horasDia' || k === 'horasSemana') v = Math.round(v * 10) / 10;
   if (k === 'diaRevision' && !(Number.isInteger(v) && v >= 0 && v <= 6)) { toast('Elige un día de la semana.', 'err'); renderMaestros(); return; }
   const prev = q[k]; q[k] = v;
-  if (k !== 'horasDia' && k !== 'diaRevision' && !(q.umbralRojo > q.umbralNaranja && q.umbralNaranja > q.umbralAmbar)) { q[k] = prev; toast('Debe cumplirse Rojo > Naranja > Ámbar.', 'err'); renderMaestros(); return; }
+  if (!['horasDia', 'diaRevision', 'horasSemana'].includes(k) && !(q.umbralRojo > q.umbralNaranja && q.umbralNaranja > q.umbralAmbar)) { q[k] = prev; toast('Debe cumplirse Rojo > Naranja > Ámbar.', 'err'); renderMaestros(); return; }
   reindex(); saveSoon(); toast('Parámetro actualizado.'); if (k === 'diaRevision') renderHeader();
 }
 
@@ -2828,7 +2904,7 @@ const hReal = h => (+h.horas || 0) > 0 || String(h.motivo || '').trim();     // 
 let HF = '';                                  // día que se está registrando
 let HPER = { d: '', h: '' };                  // rango personalizado
 let HU = '';                                  // persona cuyo período se consulta ('' = yo)
-const hVista = () => PREFS.hrsVista === 'per' ? 'per' : 'dia';
+const hVista = () => ['per', 'asg'].includes(PREFS.hrsVista) ? PREFS.hrsVista : 'dia';
 let HW = '';                                  // lunes de la semana que se consulta en Período ('' = esta semana)
 let HSEL = null;                              // selección en Período: { k: 'p:id' | 'c:id', d: fecha | '' (todo el período) }
 let HCOPY = [];                               // textos copiables de la glosa visible
@@ -2949,6 +3025,161 @@ function hPrune(user) {
 }
 
 /* ---------- pantalla ---------- */
+/* =====================================================================
+   Asignación por perfil y control semanal de horas
+   · El % de asignación es del PERFIL (puesto) dentro de un proyecto, no de la persona: p.asignaciones = [{ id, perfilId, pct (0–100), personas:[nombres], nota }].
+     Un perfil puede tener varias personas (suplencias, especialistas SD/MM…) y una persona puede repetirse en varios perfiles o proyectos.
+   · «Líder de proyecto» (PF_LIDER): su % es p.asignacion y su persona base es p.pm; las demás personas del perfil se agregan en la pestaña Asignación.
+   · Tope semanal = % × horas por semana (Parámetros, 48 h). Se suman las horas de TODAS las personas del perfil en ese proyecto, de lunes a domingo.
+   · Solo se controlan los perfiles con «Controlar en horas» (hoy el líder). El control AVISA, nunca bloquea.
+   ===================================================================== */
+let ASG_WARN = new Set();                       // avisos ya mostrados: «fila|proyecto|semana» (uno por cruce del tope)
+let HAW = '';                                   // lunes de la semana en «Control de asignación»
+const horasSemana = () => { const v = +PAR().horasSemana; return v >= 1 && v <= 168 ? v : DEFAULT_PARAMS.horasSemana; };
+const perfilDe = id => (DB.maestros.perfiles || []).find(x => x.id === id) || null;
+const perfilNom = id => { const f = perfilDe(id); return f ? f.nombre : '(perfil eliminado)'; };
+const perfilCtl = id => id === PF_LIDER || !!(perfilDe(id) && perfilDe(id).controla);
+const pctTxt = n => String(Math.round(n * 10) / 10).replace('.', ',');
+/* misma persona: nombres iguales sin tildes ni mayúsculas, o uno contenido en el otro (mínimo 2 palabras en común) */
+function hNom(a, b) {
+  const x = norm(a), y = norm(b); if (!x || !y) return false; if (x === y) return true;
+  const tx = x.split(' '), ty = y.split(' '), [s, l] = tx.length <= ty.length ? [tx, ty] : [ty, tx];
+  return s.length >= 2 && s.every(w => l.includes(w));
+}
+/* filas de asignación de un proyecto; la del líder siempre existe (aunque no se haya guardado) y toma su % y su PM del proyecto */
+function asigRows(p) {
+  const rows = (Array.isArray(p.asignaciones) ? p.asignaciones : []).map(a => ({ ...a, personas: (a.personas || []).slice() }));
+  const pct = typeof p.asignacion === 'number' ? Math.round(p.asignacion * 1000) / 10 : null, pm = String(p.pm || '').trim();
+  let i = rows.findIndex(a => a.perfilId === PF_LIDER), lid;
+  if (i < 0) lid = { id: 'ag-lider', perfilId: PF_LIDER, pct, personas: [], nota: '' }; else lid = rows.splice(i, 1)[0];
+  lid.pct = pct; if (pm && !lid.personas.some(n => hSame(n, pm))) lid.personas.unshift(pm);
+  rows.unshift(lid);
+  return rows;
+}
+const asigTope = r => r.pct == null ? null : r.pct / 100 * horasSemana();
+/* a qué fila (perfil) se atribuye una línea de horas: la elegida (asigId) o la primera donde figura la persona */
+function asigDe(p, h, rows) {
+  rows = rows || asigRows(p);
+  if (h.asigId) { const r = rows.find(x => x.id === h.asigId); if (r) return r; }
+  return rows.find(r => r.personas.some(n => hNom(n, h.usuario))) || null;
+}
+/* horas declaradas en la semana que empieza el lunes `mon` y se atribuyen a la fila: total del perfil y por persona */
+function asigUso(p, row, mon, rows) {
+  rows = rows || asigRows(p);
+  const fin = hAdd(mon, 6), by = new Map(); let tot = 0;
+  DB.horas.forEach(h => {
+    if (h.proyectoId !== p.id || h.fecha < mon || h.fecha > fin || !(+h.horas > 0)) return;
+    const r = asigDe(p, h, rows); if (!r || r.id !== row.id) return;
+    tot += +h.horas; const k = norm(h.usuario), c = by.get(k); by.set(k, { u: h.usuario, h: (c ? c.h : 0) + (+h.horas) });
+  });
+  return { tot: hr1(tot), by };
+}
+function asigEst(uso, cap) {
+  if (cap == null) return 'sin';
+  if (cap <= 0) return uso > HRS_TOL ? 'excede' : 'ok';
+  if (uso > cap + HRS_TOL) return 'excede';
+  return uso >= cap * 0.9 - 1e-9 ? 'cerca' : 'ok';
+}
+const ASG_ORD = { excede: 0, cerca: 1, ok: 2, sin: 3 };
+const asgMsg = (e, uso, cap) => e === 'excede' ? `Excede por ${hfmt(uso - cap)} h` : e === 'cerca' ? `Quedan ${hfmt(Math.max(0, cap - uso))} h` : e === 'ok' ? `Dentro del tope · quedan ${hfmt(cap - uso)} h` : 'Sin % definido';
+/* filas donde figura la persona, con lo declarado en la semana */
+function asigSemana(user, mon) {
+  const out = [];
+  DB.proyectos.forEach(p => {
+    const rows = asigRows(p);
+    rows.forEach(r => {
+      if (!r.personas.some(n => hNom(n, user))) return;
+      const u = asigUso(p, r, mon, rows), cap = asigTope(r), mi = u.by.get(norm(user));
+      out.push({ p, r, ctl: perfilCtl(r.perfilId), cap, tot: u.tot, mio: mi ? hr1(mi.h) : 0, est: asigEst(u.tot, cap), by: u.by });
+    });
+  });
+  return out;
+}
+const asgBar = (uso, cap, e) => cap == null ? '' : `<div class="asg-bar" role="progressbar" aria-label="Horas declaradas del perfil" aria-valuemin="0" aria-valuemax="${hr1(cap)}" aria-valuenow="${uso}" aria-valuetext="${hfmt(uso)} de ${hfmt(cap)} horas"><i style="width:${cap > 0 ? Math.min(100, Math.round(uso / cap * 100)) : (uso > 0 ? 100 : 0)}%"></i></div>`;
+
+/* tarjeta «Asignación de la semana» en el registro diario */
+function hrsAsig(user) {
+  const mon = hMon(HF), fin = hAdd(mon, 6);
+  const dayP = new Set(hLines(user, HF, HF).filter(x => x.proyectoId).map(x => x.proyectoId));
+  const all = asigSemana(user, mon).filter(x => x.tot > 0 || dayP.has(x.p.id)), ctl = all.filter(x => x.ctl && x.cap != null).sort((a, b) => ASG_ORD[a.est] - ASG_ORD[b.est]), otros = all.filter(x => !(x.ctl && x.cap != null));
+  const orf = [...new Set(hLines(user, mon, fin).filter(h => h.proyectoId && +h.horas > 0 && IX.proj.get(h.proyectoId) && !asigDe(IX.proj.get(h.proyectoId), h)).map(h => h.proyectoId))].map(id => IX.proj.get(id).nombre);
+  if (!ctl.length && !otros.length && !orf.length) return '';
+  const item = x => `<li class="asg-i asg-${x.est}"><div class="asg-h"><b>${esc(x.p.nombre)}</b><span class="hrs-k">${esc(x.p.codigo || 'sin código')}</span><span class="asg-chip asg-${x.est}">${esc(asgMsg(x.est, x.tot, x.cap))}</span></div>
+      <p class="asg-p">${esc(perfilNom(x.r.perfilId))} · ${pctTxt(x.r.pct)} % de ${hfmt(horasSemana())} h = <b>${hfmt(x.cap)} h</b> por semana</p>${asgBar(x.tot, x.cap, x.est)}
+      <p class="asg-n"><b>${hfmt(x.tot)} h</b> declaradas de ${hfmt(x.cap)} h${x.tot - x.mio > HRS_TOL ? ` · tuyas ${hfmt(x.mio)} h, de otras personas del perfil ${hfmt(x.tot - x.mio)} h` : ''}</p>
+      ${x.est === 'excede' ? '<p class="asg-w">El registro se guarda igual: no hay bloqueo. Ajusta si esta semana no era lo previsto.</p>' : ''}</li>`;
+  return `<section class="card asg-c" aria-label="Asignación de la semana"><div class="card-h"><div><h3>Asignación de la semana</h3><p>Semana del ${fmtD(mon)} al ${fmtD(fin)}. Tope = % del perfil × ${hfmt(horasSemana())} h por semana; suma las horas de todas las personas del perfil en el proyecto. Solo avisa, no bloquea.</p></div></div>
+    ${ctl.length ? `<ul class="asg-l">${ctl.map(item).join('')}</ul>` : '<p class="muted" style="margin:0 0 6px">Aún no declaras horas esta semana en proyectos con perfil controlado.</p>'}
+    ${otros.length ? `<p class="asg-o muted">Sin control todavía: ${otros.map(x => `${esc(x.p.nombre)} (${esc(perfilNom(x.r.perfilId))}${x.r.pct != null ? ' ' + pctTxt(x.r.pct) + ' %' : ''}, ${hfmt(x.mio)} h tuyas)`).join(' · ')}.</p>` : ''}
+    ${orf.length ? `<p class="asg-o muted"><b>Ojo:</b> declaraste horas en ${orf.map(esc).join(' · ')} pero tu nombre no figura en ningún perfil de ese proyecto; esas horas no se controlan. Agrégate en la pestaña «Asignación» del proyecto.</p>` : ''}</section>`;
+}
+/* chip en cada línea: perfil al que cuentan sus horas y cuánto va de la semana */
+function asgChip(h) {
+  if (!h.proyectoId) return '';
+  const p = IX.proj.get(h.proyectoId); if (!p) return '';
+  const rows = asigRows(p), r = asigDe(p, h, rows); if (!r || !perfilCtl(r.perfilId) || r.pct == null) return '';
+  const u = asigUso(p, r, hMon(h.fecha), rows), cap = asigTope(r), e = asigEst(u.tot, cap);
+  return `<span class="asg-chip asg-${e}" data-asg-chip="${esc(h.id)}" title="${esc(`${perfilNom(r.perfilId)} ${pctTxt(r.pct)} %: ${hfmt(u.tot)} h de ${hfmt(cap)} h en la semana del ${fmtD(hMon(h.fecha))}`)}">${esc(perfilNom(r.perfilId))} · ${hfmt(u.tot)}/${hfmt(cap)} h</span>`;
+}
+/* si la persona figura en 2 o más perfiles del proyecto, elige a cuál cuentan las horas de la línea */
+function asgSel(h) {
+  if (!h.proyectoId || !hCanWrite()) return '';
+  const p = IX.proj.get(h.proyectoId); if (!p) return '';
+  const rows = asigRows(p), c = rows.filter(r => r.personas.some(n => hNom(n, h.usuario))); if (c.length < 2) return '';
+  const cur = asigDe(p, h, rows);
+  return `<label class="asg-sl"><span class="sr">Perfil al que cuentan estas horas</span><select class="hrs-w" data-hf="asig" data-hid="${esc(h.id)}" aria-label="Perfil al que cuentan estas horas">${c.map(r => `<option value="${esc(r.id)}"${cur && cur.id === r.id ? ' selected' : ''}>Cuenta como: ${esc(perfilNom(r.perfilId))}${r.pct != null ? ' ' + pctTxt(r.pct) + ' %' : ''}</option>`).join('')}</select></label>`;
+}
+/* aviso (no bloquea) al cruzar el tope en las líneas del día */
+function asgAvisarDia(user) {
+  const seen = new Set();
+  hLines(user, HF, HF).forEach(h => {
+    if (!h.proyectoId || !(+h.horas > 0)) return;
+    const p = IX.proj.get(h.proyectoId); if (!p) return;
+    const rows = asigRows(p), r = asigDe(p, h, rows); if (!r || !perfilCtl(r.perfilId) || r.pct == null) return;
+    const mon = hMon(h.fecha), key = [r.id, p.id, mon].join('|'); if (seen.has(key)) return; seen.add(key);
+    const u = asigUso(p, r, mon, rows), cap = asigTope(r);
+    if (asigEst(u.tot, cap) === 'excede') {
+      if (!ASG_WARN.has(key)) { ASG_WARN.add(key); toast(`Te pasaste de la asignación de «${perfilNom(r.perfilId)}» en ${p.nombre}: ${hfmt(u.tot)} h declaradas de ${hfmt(cap)} h esta semana. Se guardó igual; ajusta si no era lo previsto.`, 'warn'); liveSay(`Aviso: superas la asignación semanal en ${p.nombre}`); }
+    } else ASG_WARN.delete(key);
+  });
+}
+function asgRefresh(user) {
+  const a = $('#hrs-asig'); if (a) a.innerHTML = hrsAsig(user);
+  $$('#v-hrs [data-asg-chip]').forEach(c => { const h = DB.horas.find(x => x.id === c.dataset.asgChip), t = document.createElement('div'); if (h) t.innerHTML = asgChip(h); if (t.firstElementChild) c.replaceWith(t.firstElementChild); else c.remove(); });
+}
+
+/* vista «Control de asignación»: todos los perfiles controlados del equipo en una semana */
+function hrsAsgView() {
+  const mon = hIso(HAW) ? hMon(HAW) : hMon(hToday()), fin = hAdd(mon, 6), prevs = [5, 4, 3, 2, 1].map(i => hAdd(mon, -7 * i)), cur = mon === hMon(hToday());
+  const items = [];
+  DB.proyectos.filter(isAct).forEach(p => {
+    const rows = asigRows(p);
+    rows.forEach(r => { const u = asigUso(p, r, mon, rows), cap = asigTope(r); items.push({ p, r, u, cap, ctl: perfilCtl(r.perfilId), est: asigEst(u.tot, cap), hist: prevs.map(w => asigUso(p, r, w, rows).tot) }); });
+  });
+  const C = items.filter(x => x.ctl && x.cap != null).sort((a, b) => ASG_ORD[a.est] - ASG_ORD[b.est] || cmp(a.p.nombre, b.p.nombre)), O = items.filter(x => !(x.ctl && x.cap != null) && (x.r.pct != null || x.r.personas.length || x.u.tot > 0));
+  const n = e => C.filter(x => x.est === e).length;
+  /* horas de la semana en proyectos por personas que no figuran en ningún perfil del proyecto */
+  const sinPerfil = new Map();
+  DB.horas.forEach(h => { if (!h.proyectoId || h.fecha < mon || h.fecha > fin || !(+h.horas > 0)) return; const p = IX.proj.get(h.proyectoId); if (!p || asigDe(p, h)) return; const k = norm(h.usuario) + '|' + p.id, c = sinPerfil.get(k) || { u: h.usuario, p, h: 0 }; c.h += +h.horas; sinPerfil.set(k, c); });
+  const SP = [...sinPerfil.values()].sort((a, b) => b.h - a.h), spTot = hr1(sum(SP, x => x.h));
+  const pers = r => r.personas.length ? r.personas.map(esc).join(', ') : '<span class="muted">sin persona</span>';
+  const row = x => `<tr class="asg-${x.est}"><td class="nm2" data-l="Proyecto"><span class="hrs-k">${esc(x.p.codigo || 'sin código')}</span><span class="hrs-n">${esc(x.p.nombre)}</span></td><td data-l="Perfil">${esc(perfilNom(x.r.perfilId))}</td><td data-l="Personas">${pers(x.r)}</td>
+    <td class="r" data-l="Asignación">${x.r.pct == null ? '—' : pctTxt(x.r.pct) + ' %'}</td><td class="r" data-l="Tope">${x.cap == null ? '—' : hfmt(x.cap) + ' h'}</td>
+    <td class="r" data-l="Declaradas"><b>${hfmt(x.u.tot)} h</b>${x.u.by.size > 1 ? `<small class="asg-by">${[...x.u.by.values()].map(v => esc(v.u.split(' ')[0]) + ' ' + hfmt(v.h)).join(' · ')}</small>` : ''}</td>
+    <td class="r" data-l="Diferencia">${x.cap == null ? '—' : hsgn(x.cap - x.u.tot) + ' h'}</td><td data-l="Estado"><span class="asg-chip asg-${x.est}">${esc(x.cap == null ? 'Sin % definido' : x.est === 'excede' ? 'Excede' : x.est === 'cerca' ? 'Cerca del tope' : 'Dentro')}</span></td>
+    <td data-l="5 semanas previas"><span class="asg-hist">${x.hist.map((v, i) => `<i class="asg-${asigEst(v, x.cap)}" title="Semana del ${fmtD(prevs[i])}: ${hfmt(v)} h">${v ? hfmt(v) : '·'}</i>`).join('')}</span></td></tr>`;
+  const head = '<tr><th scope="col">Proyecto</th><th scope="col">Perfil</th><th scope="col">Personas</th><th scope="col" class="r">Asig.</th><th scope="col" class="r">Tope</th><th scope="col" class="r">Declaradas</th><th scope="col" class="r">Dif.</th><th scope="col">Estado</th><th scope="col">5 sem. previas</th></tr>';
+  return `<div class="hrs-pf"><span class="hrs-wk"><button type="button" class="btn sm ic" data-h="awprev" aria-label="Semana anterior" title="Semana anterior">‹</button><b class="hrs-wl" aria-live="polite">Semana del ${fmtD(mon)} al ${fmtD(fin)}</b><button type="button" class="btn sm ic" data-h="awnext" aria-label="Semana siguiente" title="Semana siguiente">›</button>${cur ? '' : '<button type="button" class="btn sm" data-h="awcur">Esta semana</button>'}</span>
+      <span class="muted">Tope = % del perfil × ${hfmt(horasSemana())} h por semana · se suman las horas de todas las personas del perfil</span></div>
+    <section class="card asg-k" aria-label="Resumen"><div class="stat3"><div class="asg-excede"><b>${n('excede')}</b><span>exceden su asignación</span></div><div class="asg-cerca"><b>${n('cerca')}</b><span>cerca del tope (≥ 90 %)</span></div><div class="asg-ok"><b>${n('ok')}</b><span>dentro de la asignación</span></div></div></section>
+    <section class="card" aria-label="Perfiles controlados"><div class="card-h"><div><h3>Perfiles controlados</h3><p>Hoy se controla el líder de proyecto. Para controlar otro perfil, marca «Controlar en horas» en Maestros › Perfiles de asignación. El control avisa; no bloquea el registro.</p></div></div>
+      <div class="tw"><table class="tbl asg-t stack"><caption class="sr">Asignación semanal por perfil y proyecto</caption><thead>${head}</thead><tbody>${C.map(row).join('') || '<tr><td colspan="9" class="empty">Ningún proyecto activo tiene un perfil controlado con % definido. Registra el % de asignación del proyecto.</td></tr>'}</tbody></table></div></section>
+    ${SP.length ? `<section class="card" aria-label="Horas sin perfil"><div class="card-h"><div><h3>Horas sin perfil asignado · ${hfmt(spTot)} h</h3><p>Personas que declararon horas en el proyecto pero no figuran en ningún perfil: esas horas no se pueden controlar. Suele ser un nombre escrito distinto o una persona que falta en la pestaña «Asignación».</p></div></div>
+      <ul class="asg-sp">${SP.slice(0, 12).map(x => `<li><b>${esc(x.u)}</b> · ${esc(x.p.nombre)} · ${hfmt(x.h)} h</li>`).join('')}${SP.length > 12 ? `<li class="muted">y ${SP.length - 12} más</li>` : ''}</ul></section>` : ''}
+    ${O.length ? `<details class="card asg-d"><summary><b>Perfiles registrados, aún sin control (${O.length})</b><span class="muted"> · se registran para cruzarlos después</span></summary><div class="tw"><table class="tbl asg-t stack"><thead><tr><th scope="col">Proyecto</th><th scope="col">Perfil</th><th scope="col">Personas</th><th scope="col" class="r">Asig.</th><th scope="col" class="r">Tope</th><th scope="col" class="r">Declaradas (informativo)</th></tr></thead>
+      <tbody>${O.map(x => `<tr><td class="nm2" data-l="Proyecto"><span class="hrs-n">${esc(x.p.nombre)}</span></td><td data-l="Perfil">${esc(perfilNom(x.r.perfilId))}</td><td data-l="Personas">${pers(x.r)}</td><td class="r" data-l="Asignación">${x.r.pct == null ? '—' : pctTxt(x.r.pct) + ' %'}</td><td class="r" data-l="Tope">${x.cap == null ? '—' : hfmt(x.cap) + ' h'}</td><td class="r" data-l="Declaradas">${hfmt(x.u.tot)} h</td></tr>`).join('')}</tbody></table></div></details>` : ''}`;
+}
+
 function renderHoras() {
   const el = $('#v-hrs');
   if (!DB.proyectos.length) { el.innerHTML = emptyHero(); return; }
@@ -2957,8 +3188,8 @@ function renderHoras() {
   const v = hVista();
   el.innerHTML = `<div class="tools"><h2>Horas</h2><span class="muted">${user ? esc(user) + ' · ' : ''}meta ${hfmt(PAR().horasDia || 9.6)} h por día laborable</span><span class="sp"></span>
       <button type="button" class="btn" data-h="xlsx">${SVG_DL}Exportar a Excel</button></div>
-    <div class="subtabs" role="tablist" aria-label="Vista de horas">${[['dia', 'Registro diario'], ['per', 'Período']].map(([k, l]) => `<button type="button" role="tab" id="ht-${k}" aria-controls="hrs-panel" data-h="vista" data-v="${k}" aria-selected="${v === k}" tabindex="${v === k ? 0 : -1}">${l}</button>`).join('')}</div>
-    <div id="hrs-panel" role="tabpanel" aria-labelledby="ht-${v}">${v === 'dia' ? hrsDia(user) : hrsPer(user)}</div>`;
+    <div class="subtabs" role="tablist" aria-label="Vista de horas">${[['dia', 'Registro diario'], ['per', 'Período'], ['asg', 'Control de asignación']].map(([k, l]) => `<button type="button" role="tab" id="ht-${k}" aria-controls="hrs-panel" data-h="vista" data-v="${k}" aria-selected="${v === k}" tabindex="${v === k ? 0 : -1}">${l}</button>`).join('')}</div>
+    <div id="hrs-panel" role="tabpanel" aria-labelledby="ht-${v}">${v === 'dia' ? hrsDia(user) : v === 'per' ? hrsPer(user) : hrsAsgView()}</div>`;
   lockHoras(); hrsScrollGrid();
 }
 /* el calendario del período se abre mostrando el día de hoy (o el último día del período), no el primero */
@@ -2969,11 +3200,11 @@ function hrsScrollGrid() {
   tw.scrollLeft = Math.max(0, th.offsetLeft + th.offsetWidth - tw.clientWidth + 40 + (first ? 0 : 0));
 }
 const SVG_DL = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v9m0 0L4.5 7.5M8 11l3.5-3.5M2 10v3.5h12V10"/></svg>';
-function lockHoras() { if (!hCanWrite() || hVista() === 'per') $$('#v-hrs .hrs-w').forEach(x => { x.disabled = true; }); }
+function lockHoras() { if (!hCanWrite() || hVista() !== 'dia') $$('#v-hrs .hrs-w').forEach(x => { x.disabled = true; }); }
 
 function hrsDia(user) {
   if (!user) return `<section class="card hrs-nouser"><h3>¿Quién registra las horas?</h3><p class="muted">Las horas se guardan a nombre de una persona. Define tu usuario para registrar y ver tus días.</p><button type="button" class="btn pri" data-act="user">Definir usuario</button></section>`;
-  return `<div id="hrs-top">${hrsTop()}</div><div id="hrs-meter">${hrsMeter(user)}</div><div class="hrs-body"><div id="hrs-sug">${hrsSug(user)}</div><div id="hrs-lines">${hrsLines(user)}</div><div id="hrs-pend">${hrsPend(user)}</div></div>`;
+  return `<div id="hrs-top">${hrsTop()}</div><div id="hrs-meter">${hrsMeter(user)}</div><div id="hrs-asig">${hrsAsig(user)}</div><div class="hrs-body"><div id="hrs-sug">${hrsSug(user)}</div><div id="hrs-lines">${hrsLines(user)}</div><div id="hrs-pend">${hrsPend(user)}</div></div>`;
 }
 function hrsTop() {
   const f = hFeriado(HF), chip = f ? `<span class="hrs-chip off">Feriado · ${esc(f.nombre)}</span>` : hFin(HF) ? '<span class="hrs-chip off">Fin de semana</span>' : '<span class="hrs-chip lab">Día laborable</span>';
@@ -3020,7 +3251,7 @@ function hrsLines(user) {
   const L = hLines(user, HF, HF), w = hCanWrite(), s = hStat(L, HF);
   const rows = L.map(h => {
     const t = hTgt(h), lb = hLbl(t);
-    return `<tr data-hid="${esc(h.id)}"${t.gone ? ' class="gone"' : ''}><td class="nm2" data-l="Proyecto o actividad">${t.cat ? '<span class="hrs-k cat">Actividad</span>' : `<span class="hrs-k">${esc(t.cod || 'sin código')}</span>`}<span class="hrs-n">${esc(t.nom)}</span></td>
+    return `<tr data-hid="${esc(h.id)}"${t.gone ? ' class="gone"' : ''}><td class="nm2" data-l="Proyecto o actividad">${t.cat ? '<span class="hrs-k cat">Actividad</span>' : `<span class="hrs-k">${esc(t.cod || 'sin código')}</span>`}<span class="hrs-n">${esc(t.nom)}</span>${t.cat ? '' : asgChip(h) + asgSel(h)}</td>
       <td class="r hrs-hc" data-l="Horas"><input type="text" inputmode="decimal" class="hrs-h hrs-w" data-hf="horas" data-hid="${esc(h.id)}" value="${h.horas ? hfmt(h.horas) : ''}" placeholder="0,0" aria-label="Horas en ${esc(lb)}" autocomplete="off"${w ? '' : ' disabled'}></td>
       <td class="hrs-mc" data-l="Motivo / actividad realizada"><input type="text" class="hrs-mo hrs-w" data-hf="motivo" data-hid="${esc(h.id)}" maxlength="240" value="${esc(h.motivo || '')}" placeholder="¿Qué hiciste?" aria-label="Motivo en ${esc(lb)}" autocomplete="off"${w ? '' : ' disabled'}></td>
       <td class="act"><button type="button" class="btn sm ghost dng hrs-w" data-h="del" data-hid="${esc(h.id)}" aria-label="Quitar ${esc(lb)} del día"${w ? '' : ' disabled'}>Quitar</button></td></tr>`;
@@ -3045,15 +3276,16 @@ function hrsPatch(say) {
   const user = getUser(); if (!user || hVista() !== 'dia') return;
   const m = $('#hrs-meter'); if (m) m.innerHTML = hrsMeter(user);
   const p = $('#hrs-pend'); if (p) p.innerHTML = hrsPend(user);
+  asgRefresh(user);
   const f = $('#hrs-ftot'); if (f) f.textContent = hfmt(hStat(hLines(user, HF, HF), HF).tot);
-  lockHoras();
+  lockHoras(); asgAvisarDia(user);
   if (say) liveSay(hStat(hLines(user, HF, HF), HF).txt);
 }
 /* tras agregar o quitar líneas: también se repintan las sugerencias y la tabla */
 function hrsRedraw(focusSel) {
   const user = getUser(); if (!user) { renderHoras(); return; }
-  ['hrs-meter:hrsMeter', 'hrs-sug:hrsSug', 'hrs-lines:hrsLines', 'hrs-pend:hrsPend'].forEach(x => { const [id, fn] = x.split(':'), el = $('#' + id); if (el) el.innerHTML = ({ hrsMeter, hrsSug, hrsLines, hrsPend })[fn](user); });
-  lockHoras(); enhanceA11y();
+  ['hrs-meter:hrsMeter', 'hrs-asig:hrsAsig', 'hrs-sug:hrsSug', 'hrs-lines:hrsLines', 'hrs-pend:hrsPend'].forEach(x => { const [id, fn] = x.split(':'), el = $('#' + id); if (el) el.innerHTML = ({ hrsMeter, hrsAsig, hrsSug, hrsLines, hrsPend })[fn](user); });
+  lockHoras(); enhanceA11y(); asgAvisarDia(user);
   if (focusSel) { const n = $(focusSel); if (n) { n.focus(); if (n.select) n.select(); } }
   liveSay(hStat(hLines(user, HF, HF), HF).txt);
 }
@@ -3139,8 +3371,12 @@ async function hCopy(txt, what) {
 function hrsGo(d) { HF = d; PREFS.hrsVista = 'dia'; savePrefs(); renderHoras(); enhanceA11y(); }
 function hrsAct(el) {
   const a = el.dataset.h, user = getUser();
-  if (a === 'vista') { PREFS.hrsVista = el.dataset.v === 'per' ? 'per' : 'dia'; savePrefs(); renderHoras(); enhanceA11y(); const b = $('#ht-' + hVista()); if (b) b.focus(); return; }
+  if (a === 'vista') { PREFS.hrsVista = ['per', 'asg'].includes(el.dataset.v) ? el.dataset.v : 'dia'; savePrefs(); renderHoras(); enhanceA11y(); const b = $('#ht-' + hVista()); if (b) b.focus(); return; }
   if (a === 'xlsx') { hrsExport(); return; }
+  if (a === 'awprev' || a === 'awnext' || a === 'awcur') {
+    const c = hIso(HAW) ? hMon(HAW) : hMon(hToday()); HAW = a === 'awcur' ? hMon(hToday()) : hAdd(c, a === 'awprev' ? -7 : 7);
+    renderHoras(); enhanceA11y(); const n = $(`[data-h="${a}"]`) || $('[data-h="awprev"]'); if (n) n.focus(); return;
+  }
   if (a === 'wprev' || a === 'wnext' || a === 'wcur') {
     const cur = hRango().d; HW = a === 'wcur' ? hMon(hToday()) : hAdd(cur, a === 'wprev' ? -7 : 7); HSEL = null;
     renderHoras(); enhanceA11y(); const n = $(`[data-h="${a}"]`); if (n) n.focus(); return;
@@ -3195,6 +3431,7 @@ function hrsChange(t) {
   const h = DB.horas.find(x => x.id === t.dataset.hid);
   if (!h) { hrsRedraw(); return; }
   if (!canEdit()) { toast(MSG_RO, 'err'); hrsRedraw(); return; }
+  if (t.dataset.hf === 'asig') { h.asigId = t.value; saveSoon(); hrsRedraw(); return; }
   if (t.dataset.hf === 'horas') {
     const v = hparse(t.value);
     if (isNaN(v)) { t.setAttribute('aria-invalid', 'true'); t.classList.add('inv'); toast('Escribe las horas como número entre 0 y 24, por ejemplo 2,5.', 'err'); t.focus(); return; }
@@ -3855,7 +4092,7 @@ const CSSq = v => String(v).replace(/["\\]/g, '\\$&');
 /* ---------- avisos ---------- */
 function toast(msg, kind = '', actionLabel, actionFn) {
   const box = $('#toasts'), el = document.createElement('div');
-  el.className = 'toast' + (kind === 'err' ? ' err' : ''); el.setAttribute('role', kind === 'err' ? 'alert' : 'status');
+  el.className = 'toast' + (kind === 'err' ? ' err' : kind === 'warn' ? ' warn' : ''); el.setAttribute('role', kind === 'err' || kind === 'warn' ? 'alert' : 'status');
   const sp = document.createElement('span'); sp.textContent = msg; el.appendChild(sp);
   let timer;
   if (actionLabel) { const b = document.createElement('button'); b.type = 'button'; b.textContent = actionLabel; b.onclick = () => { clearTimeout(timer); el.remove(); actionFn && actionFn(); }; el.appendChild(b); }
@@ -3863,7 +4100,7 @@ function toast(msg, kind = '', actionLabel, actionFn) {
   box.appendChild(el);
   while (box.children.length > 4) box.firstChild.remove();
   raiseToasts();
-  timer = setTimeout(() => el.remove(), kind === 'err' ? 9000 : (actionLabel ? 9000 : 5200));
+  timer = setTimeout(() => el.remove(), kind === 'err' || kind === 'warn' ? 9000 : (actionLabel ? 9000 : 5200));
 }
 
 /* Los avisos usan la capa superior (popover) para verse también sobre un formulario abierto */
@@ -4068,6 +4305,7 @@ function renderMenu() {
     + '<hr>' + it('json', 'Descargar respaldo (JSON)', IS_SP ? 'Copia completa de la base compartida' : 'Copia completa de la base local')
     + it('jsonload', 'Restaurar respaldo (JSON)', IS_SP ? 'Reemplaza la base compartida por un respaldo' : 'Reemplaza la base local por un respaldo', 'edit-only')
     + it('otraver', 'Importar de otra versión (HTML o JSON)', 'Trae organigrama, maestros, horas y revisiones de un archivo de otra versión (p. ej. la v13)', 'edit-only')
+    + '<hr>' + it('offline', 'Uso sin conexión', 'Qué datos quedan disponibles sin señal y cuándo se actualizan')
     + (IS_SP ? '<hr>' + it('refresh', 'Actualizar ahora', 'Busca cambios hechos por otras personas') + (IS_NET ? it('netinfo', 'Conexión…', 'Dirección del servicio, clave y desconexión') + it('netlink', 'Copiar enlace de acceso', 'Para abrir la aplicación en otro equipo o celular') : '') : '<hr>' + it('netsetup', 'Conectar a la base compartida…', 'Trabajar en equipo desde cualquier dispositivo (Google Sheets)') + it('reset', 'Restablecer a la base original', 'Vuelve a la base incluida en este HTML', 'edit-only') + it('wipe', 'Borrar datos de este navegador', 'Elimina la copia local guardada', 'edit-only'));
 }
 function renderChips() {
@@ -4239,6 +4477,7 @@ function onClick(e) {
     else if (a === 'skip') { const mm = $('#main'); if (mm) mm.focus(); }
     else if (a === 'fbar') toggleFbar(el);
     else if (a === 'refresh') { closeMenus(); syncNow({ manual: true }); }
+    else if (a === 'offline') { closeMenus(); offlineDialog(); }
     else if (a === 'retry') renderAll();
     else if (a === 'syncretry') syncNow({ manual: true, force: true });
     else if (a === 'conclmore') { PREFS.conclAll = !PREFS.conclAll; savePrefs(); renderAll(); }
@@ -4278,6 +4517,7 @@ function menuAction(a) {
   else if (a === 'json') exportJSON();
   else if (a === 'jsonload') { if (!canEdit()) toast(MSG_RO, 'err'); else $('#file-json').click(); }
   else if (a === 'otraver') { if (!canEdit()) toast(MSG_RO, 'err'); else $('#file-otra').click(); }
+  else if (a === 'offline') offlineDialog();
   else if (a === 'reset') resetToSeed();
   else if (a === 'wipe') wipeLocal();
 }
@@ -4673,7 +4913,7 @@ function openProjectNow(id, tab) {
   const ets = M.etapas.filter(e => e.activo || etKey(e) === p.etapa);
   const cargos = [...new Set(DB.proyectos.flatMap(x => [...(x.sponsors || []), ...(x.keyUsers || [])].map(k => k.cargo)).filter(Boolean))].sort(cmp);
   const people = [...new Set([...knownNames(), ...DB.proyectos.flatMap(x => [...(x.sponsors || []), ...(x.keyUsers || [])].map(k => k.nombre))].filter(Boolean))].sort(cmp);
-  const TABS = [['gen', 'General'], ['per', 'Personas y proveedor'], ['eta', `Etapas y tareas <span class="badge cfg" id="pt-n">${ts.length}</span>`]];
+  const TABS = [['gen', 'General'], ['per', 'Personas y proveedor'], ['asg', `Asignación <span class="badge cfg" id="pt-asg-n"></span>`], ['eta', `Etapas y tareas <span class="badge cfg" id="pt-n">${ts.length}</span>`]];
   openDlg(`<form id="dform" class="pf dlg-in" novalidate><div class="dh"><div class="dh-t"><h3>${old ? (ro ? 'Proyecto (solo lectura)' : 'Proyecto') : 'Nuevo proyecto'}</h3>${old ? `<p class="dh-s"><b>${esc(p.codigo || 'Sin código')}</b> · ${esc(p.nombre)}</p>` : ''}</div><button type="button" class="x" data-dlg="close" aria-label="Cerrar">×</button></div>
     <div class="plinks" id="plinks" role="group" aria-label="Enlaces del proyecto"></div>
     <div class="ptabs" role="tablist" aria-label="Secciones del proyecto">${TABS.map(([k, l], i) => `<button type="button" role="tab" id="pt-${k}" aria-controls="pp-${k}" data-ptab="${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${l}</button>`).join('')}</div>
@@ -4708,6 +4948,10 @@ function openProjectNow(id, tab) {
         ${fld('Cronograma de proveedor', inp('cronogramaProv', p.cronogramaProv, 'text', 'maxlength="200" placeholder="Nombre o referencia"'))}
         ${urlFld('URL del cronograma de proveedor', 'cronogramaProvUrl', p.cronogramaProvUrl, 'Enlace al cronograma que entrega el proveedor.')}
       </div></section>
+    <section data-pp="asg" id="pp-asg" role="tabpanel" aria-labelledby="pt-asg" hidden>
+      <div class="raci-box"><b>Perfiles y asignación</b><small>El % de asignación es del <b>perfil</b> (el puesto), no de la persona. Un perfil puede tener varias personas (suplencias, especialistas SD/MM) y una persona puede repetirse. Las horas de todas las personas del perfil se suman contra su tope semanal (% × <span id="asg-hs"></span> h por semana). Por ahora el registro de horas controla el perfil «Líder de proyecto».</small></div>
+      <div id="asg-list" class="asg-rows"></div>
+      <div class="asg-add"><button type="button" class="btn sm" data-asg-add>+ Agregar perfil</button><span id="asg-sum" class="muted"></span></div></section>
     <section data-pp="eta" id="pp-eta" role="tabpanel" aria-labelledby="pt-eta" hidden>
       ${old ? `<div class="derived"><b>Etapa actual:</b> <span id="eta-act">${esc(p.etapa || '—')}</span> · <b>Objetivo:</b> ${esc(et ? et.objetivo : '—') || '—'}<br><b>Asignación:</b> ${d.act ? semHTML(d.sem, pct(p.asignacion)) : esc(pct(p.asignacion))} · <b>Actualización:</b> ${semHTML(d.sa, typeof d.dias === 'number' ? d.dias + ' d' : (d.dias === 'Sin fecha' ? 'sin fecha' : ''))}${p.actualizadoPor ? ` <small class="by">${esc(p.actualizadoPor)}</small>` : ''} · <b>Alerta:</b> ${esc(d.alerta || 'ninguna')}</div>` : ''}
       <div class="sect" style="display:flex;align-items:center;gap:8px">Etapas del proyecto · modelo SAP Activate<span style="flex:1"></span>${old && !ro ? `<button type="button" class="btn sm" data-dlg="newtask" data-pid="${p.id}">+ Nueva tarea</button>` : ''}</div>
@@ -4839,6 +5083,63 @@ function openProjectNow(id, tab) {
     }
   });
 
+  /* --- Asignación: perfiles del proyecto (el % es del perfil; las personas lo ocupan) --- */
+  let ag = asigRows(p).map(r => ({ ...r, personas: r.personas.slice() }));
+  const liderPct = () => { const n = parseFloat(String(f.elements.asignacion.value).replace(',', '.')); return isNaN(n) ? null : n; };
+  const liderPM = () => f.elements.pm.value.trim();
+  const perfOpts = sel => (M.perfiles || []).filter(x => x.id !== PF_LIDER && (x.activo !== false || x.id === sel)).map(x => `<option value="${esc(x.id)}"${x.id === sel ? ' selected' : ''}>${esc(x.nombre)}${x.controla ? ' (controlado)' : ''}</option>`).join('');
+  const renderAsg = () => {
+    const hs = horasSemana(), box = $('#asg-list', f), pm = liderPM(); $('#asg-hs', f).textContent = hfmt(hs);
+    box.innerHTML = ag.map(r => {
+      const lid = r.perfilId === PF_LIDER, pct = lid ? liderPct() : r.pct, cap = pct == null ? null : pct / 100 * hs, pf = perfilDe(r.perfilId);
+      const pers = (lid && pm ? [{ n: pm, fx: true }] : []).concat(r.personas.filter(n => !(lid && hSame(n, pm))).map(n => ({ n })));
+      return `<div class="asg-r${lid ? ' lid' : ''}" data-aid="${esc(r.id)}"><div class="asg-r1">
+        ${lid ? `<div class="asg-pf"><b>${esc(perfilNom(PF_LIDER))}</b><span class="badge cfg">controlado en horas</span></div>` : `<div class="asg-pf"><label class="sr" for="asg-pf-${esc(r.id)}">Perfil</label><select id="asg-pf-${esc(r.id)}" data-asg="perfil">${perfOpts(r.perfilId)}</select>${pf && pf.controla ? '<span class="badge cfg">controlado en horas</span>' : ''}</div>`}
+        <div class="asg-pct">${lid ? `<b>${pct == null ? '—' : pctTxt(pct) + ' %'}</b><small>se edita en General › Asignación (%)</small>` : `<label class="sr" for="asg-pc-${esc(r.id)}">Asignación del perfil (%)</label><input id="asg-pc-${esc(r.id)}" type="number" min="0" max="100" step="0.5" inputmode="decimal" data-asg="pct" value="${r.pct == null ? '' : r.pct}" placeholder="%"><span>%</span>`}</div>
+        <div class="asg-cap">${cap == null ? 'Sin % definido' : `Tope <b>${hfmt(cap)} h</b> por semana`}</div>
+        ${lid ? '' : '<button type="button" class="btn sm ghost dng" data-asg-del>Quitar</button>'}</div>
+        <div class="asg-pe"><span class="lbl">Personas</span>${pers.length ? pers.map(x => `<span class="asg-pc${x.fx ? ' fx' : ''}">${esc(x.n)}${x.fx ? '<small>PM</small>' : `<button type="button" data-asg-delp="${esc(x.n)}" aria-label="Quitar ${esc(x.n)}">×</button>`}</span>`).join('') : '<span class="muted">Sin personas todavía</span>'}
+          <input class="asg-in" data-asg-new list="dl-people" maxlength="80" placeholder="Agregar persona" aria-label="Agregar persona al perfil" autocomplete="off" enterkeyhint="done"><button type="button" class="btn sm" data-asg-addp>Agregar</button></div>
+        <input class="asg-nota" data-asg="nota" maxlength="160" value="${esc(r.nota || '')}" placeholder="Nota (p. ej. suplencia en enero; módulos SD y MM)" aria-label="Nota del perfil" autocomplete="off"></div>`;
+    }).join('');
+    const sum = ag.reduce((s, r) => s + ((r.perfilId === PF_LIDER ? liderPct() : r.pct) || 0), 0), n = ag.length;
+    $('#pt-asg-n', f).textContent = n || '';
+    $('#asg-sum', f).textContent = `Suma de los perfiles: ${pctTxt(sum)} % (${hfmt(sum / 100 * hs)} h por semana)${sum > 100 ? ' · supera 100 %; revisa si es lo previsto' : ''}`;
+  };
+  const asgDirty = () => { f.closest('dialog')._dirty = true; };
+  const asgAddP = (row, silent) => {
+    const r = ag.find(x => x.id === row.dataset.aid), i = row.querySelector('[data-asg-new]'), n = i.value.trim().replace(/\s+/g, ' ');
+    if (!r) return true;
+    if (!n) { if (!silent) i.focus(); return true; }
+    if (r.personas.some(z => hSame(z, n)) || (r.perfilId === PF_LIDER && hSame(liderPM(), n))) { if (!silent) toast(`“${n}” ya está en este perfil.`, 'err'); i.select(); return false; }
+    r.personas.push(n); asgDirty(); if (!silent) { renderAsg(); const k = f.querySelector(`[data-aid="${r.id}"] [data-asg-new]`); if (k) k.focus(); } return true;
+  };
+  f.addEventListener('click', e => {
+    const el = e.target.closest ? e.target.closest('[data-asg-add],[data-asg-del],[data-asg-addp],[data-asg-delp],[data-ptab="asg"]') : null; if (!el) return;
+    if (el.matches('[data-ptab]')) { renderAsg(); return; }
+    if (el.matches('[data-asg-add]')) {
+      const pf = (M.perfiles || []).find(x => x.id !== PF_LIDER && x.activo !== false); if (!pf) { toast('Crea un perfil en Maestros › Perfiles de asignación.', 'err'); return; }
+      ag.push({ id: uid(), perfilId: pf.id, pct: null, personas: [], nota: '' }); asgDirty(); renderAsg();
+      const s = f.querySelector('.asg-r:last-child [data-asg="perfil"]'); if (s) s.focus(); return;
+    }
+    const row = el.closest('.asg-r'), r = ag.find(x => x.id === row.dataset.aid); if (!r) return;
+    if (el.matches('[data-asg-del]')) { ag = ag.filter(x => x !== r); asgDirty(); renderAsg(); toast(`Perfil «${perfilNom(r.perfilId)}» quitado (se aplica al guardar).`); }
+    else if (el.matches('[data-asg-addp]')) asgAddP(row);
+    else if (el.matches('[data-asg-delp]')) { r.personas = r.personas.filter(n => !hSame(n, el.dataset.asgDelp)); asgDirty(); renderAsg(); }
+  });
+  f.addEventListener('change', e => {
+    const t = e.target;
+    if (t.name === 'asignacion' || t.name === 'pm') { renderAsg(); return; }
+    if (!t.matches('[data-asg]')) return;
+    const r = ag.find(x => x.id === t.closest('.asg-r').dataset.aid); if (!r) return;
+    if (t.dataset.asg === 'perfil') r.perfilId = t.value;
+    else if (t.dataset.asg === 'nota') r.nota = t.value.trim().replace(/\s+/g, ' ');
+    else if (t.dataset.asg === 'pct') { const raw = t.value.trim().replace(',', '.'), n = parseFloat(raw); r.pct = raw === '' || isNaN(n) ? null : n; t.classList.toggle('inv', r.pct != null && (r.pct < 0 || r.pct > 100)); }
+    asgDirty(); renderAsg();
+  });
+  f.addEventListener('input', e => { if (e.target.name === 'asignacion') renderAsg(); });
+  f.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-asg-new],[data-asg="nota"],[data-asg="pct"]')) { e.preventDefault(); if (e.target.matches('[data-asg-new]')) asgAddP(e.target.closest('.asg-r')); else e.target.blur(); } });
+
   /* --- guardar --- */
   const apply = () => {
     clearErrors(f);
@@ -4862,6 +5163,8 @@ function openProjectNow(id, tab) {
     const as = v('asignacion'); let asig = null;
     if (as !== '') { const n = parseFloat(as.replace(',', '.')); if (isNaN(n) || n < 0 || n > 100) return fieldError(f, f.elements.asignacion, 'La asignación debe estar entre 0 y 100 %.', () => showTab('gen')); asig = n / 100; }
     for (const def of NL_DEF) { if (!addName(def.key, true)) { showTab('per'); const i = f.querySelector(`[data-nl="${def.key}"] [data-nl-new]`); return fieldError(f, i, `“${i.value.trim()}” ya está en la lista de ${def.title}.`, () => showTab('per')); } }
+    for (const row of f.querySelectorAll('.asg-r')) if (!asgAddP(row, true)) return fieldError(f, row.querySelector('[data-asg-new]'), 'Esa persona ya está en el perfil.', () => showTab('asg'));
+    for (const r of ag) if (r.perfilId !== PF_LIDER && r.pct != null && !(r.pct >= 0 && r.pct <= 100)) return fieldError(f, f.querySelector(`[data-aid="${r.id}"] [data-asg="pct"]`), 'La asignación de cada perfil debe estar entre 0 y 100 %.', () => showTab('asg'));
     const target = IX.proj.get(p.id) || p, prev = old ? target.actualizado : null;
     const nuevo = Object.assign(urls, cods, { nombre: v('nombre'), empresa: v('empresa'), estado: v('estado'), prioridad: v('prioridad'), nivel: v('nivel') || respDefault(DB), asignacion: asig, actualizado: v('actualizado'), pm: v('pm'), jp: v('jp'), inicio: v('inicio'), fechaCompromiso: v('fechaCompromiso'), proximoHito: v('proximoHito'), riesgo: v('riesgo'), proveedor: v('proveedor'), cronogramaProv: v('cronogramaProv'), comentario: v('comentario') });
     if (prev === null || nuevo.actualizado !== prev) nuevo.actualizadoPor = getUser();
@@ -4869,6 +5172,8 @@ function openProjectNow(id, tab) {
     target.sponsors = lists.sponsors.map(k => ({ ...k }));
     target.keyUsers = lists.keyUsers.map(k => ({ ...k }));
     target.fases = fs.map(x => ({ ...x }));
+    { const pmN = v('pm'), out = ag.map(r => { const lid = r.perfilId === PF_LIDER; return { id: lid ? 'ag-lider' : r.id, perfilId: r.perfilId, pct: lid ? null : r.pct, personas: r.personas.filter(n => !(lid && hSame(n, pmN))), nota: r.nota || '' }; }).filter(r => r.perfilId !== PF_LIDER || r.personas.length || r.nota);
+      if (out.length || Array.isArray(target.asignaciones)) { target.asignaciones = out; asgClean(target); } }
     const e0 = f.elements.etapa ? f.elements.etapa.value : '';
     if (!target.fases.length && e0) target.fases = [{ id: uid(), etapa: e0, estado: 'curso', inicio: CORTE, cierre: '' }];
     syncEtapa(target);
@@ -4877,7 +5182,7 @@ function openProjectNow(id, tab) {
   };
   f._commit = apply;   // se usa al saltar a crear/editar una tarea desde este diálogo, para no perder lo escrito
   f.onsubmit = e => { e.preventDefault(); if (ro) return; needUser(() => { if (!apply()) return; closeDlg(true); renderAll(); toast(old ? 'Proyecto actualizado.' : 'Proyecto creado.'); }); };
-  NL_DEF.forEach(n => renderNL(n.key)); renderFases(); syncLinks();
+  NL_DEF.forEach(n => renderNL(n.key)); renderFases(); renderAsg(); syncLinks();
   f.dataset.pid = p.id;
   if (old && tab === 'eta') showTab('eta');                      // llegada desde el detalle de una tarea: directo a «Etapas y tareas», donde está «+ Nueva tarea»
   setTimeout(() => { if (!old) f.elements.nombre.focus(); else if (tab === 'eta') { const b = f.querySelector('[data-dlg=newtask]') || f.querySelector('[data-ptab=eta]'); if (b) b.focus(); } }, 30);
@@ -4949,7 +5254,7 @@ function mgNewer(a, b) {
   return mgCanon(a) >= mgCanon(b) ? a : b;
 }
 /* claves de campos que son listas de registros con id dentro de un registro */
-const MG_LISTS = { keyUsers: 'rec', sponsors: 'rec', fases: 'rec', historial: 'union' };
+const MG_LISTS = { keyUsers: 'rec', sponsors: 'rec', fases: 'rec', asignaciones: 'rec', historial: 'union' };
 
 function mgPick(b, o, t, newerIsOurs, hasB) {
   if (mgEq(o, t)) return o;
@@ -5139,6 +5444,53 @@ function flush() {
   return syncNow({});
 }
 
+/* ---------- copia local de la última base sincronizada (para ver los datos sin conexión) ---------- */
+const CACHE_KEY = 'gloria_cache_v1:' + SCOPE_SYNC;
+const fmtDHM = iso => { const d = new Date(iso); if (isNaN(d)) return ''; const hm = pad(d.getHours()) + ':' + pad(d.getMinutes()); return isoDate(d) === isoDate(new Date()) ? 'hoy ' + hm : pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' ' + hm; };
+/* Se guarda la versión del servidor que esta sesión acaba de leer o escribir. Los cambios locales sin enviar van aparte (PEND_KEY). */
+function saveCache() {
+  if (!IS_SP || !BASE || !BASE.env) return;
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ v: 1, at: SYNC.last || nowISO(), env: BASE.env })); } catch (e) { LOG('cache', e); }
+}
+function cacheInfo() {
+  try {
+    const t = localStorage.getItem(CACHE_KEY); if (!t) return null;
+    const c = JSON.parse(t), d = c && c.env && c.env.db; if (!d || !Array.isArray(d.proyectos)) return null;
+    return { at: c.at || '', by: c.env.savedBy || '', p: d.proyectos.length, t: (d.tareas || []).length, h: (d.horas || []).length, kb: Math.round(t.length / 1024) };
+  } catch (e) { return null; }
+}
+/* Al abrir sin conexión (o antes de que responda el servicio) se muestran los datos de la última sincronización; al llegar la respuesta se fusionan con lo nuevo. */
+function loadCache() {
+  if (DB && hasContent(DB)) return false;
+  try {
+    const t = localStorage.getItem(CACHE_KEY); if (!t) return false;
+    const c = JSON.parse(t), p = c && c.env;
+    if (!p || !p.db || !Array.isArray(p.db.proyectos) || !p.wid || (p.schema || 0) > SCHEMA) return false;
+    const b = Object.assign({}, p, { db: normalizeDB(p.db), ancestors: Array.isArray(p.ancestors) ? p.ancestors : [], rev: +p.rev || 0 });
+    BASE = { env: b, token: '' }; snap(b.wid, b.db);
+    DB = normalizeDB(clone(b.db)); reindex();
+    SYNC.last = c.at || b.savedAt || ''; SYNC.by = b.savedBy || '';
+    return true;
+  } catch (e) { LOG('cache', e); return false; }
+}
+async function offlineDialog() {
+  let sw = 'no';
+  try { if (navigator.serviceWorker && /^https?:$/.test(location.protocol)) { const r = await navigator.serviceWorker.getRegistration(); sw = r && r.active ? 'ok' : 'wait'; } } catch (e) { /* sin service worker */ }
+  const ci = IS_SP ? cacheInfo() : null, row = (l, v, cls = '') => `<div class="off-r ${cls}"><b>${l}</b><span>${v}</span></div>`;
+  const conn = IS_SP ? (navigator.onLine === false || SYNC.state === 'offline' ? row('Conexión', 'Sin señal ahora mismo.', 'warn') : row('Conexión', 'Con señal.')) : row('Modo', 'Local: no necesita señal.');
+  const datos = IS_SP
+    ? (ci ? row('Datos disponibles sin señal', `${ci.p} proyectos, ${ci.t} tareas y ${ci.h} registros de horas, tal como estaban el ${esc(fmtDHM(ci.at))}${ci.by ? ' (última edición: ' + esc(ci.by) + ')' : ''}. Ocupan ${ci.kb} KB en este equipo.`) : row('Datos disponibles sin señal', 'Aún no hay copia: se crea la primera vez que la aplicación sincroniza con señal.', 'warn'))
+    : row('Datos disponibles sin señal', `${DB.proyectos.length} proyectos y ${DB.tareas.length} tareas, guardados en este navegador.`);
+  const pend = IS_SP ? row('Cambios sin enviar', SYNC.dirty ? 'Hay cambios hechos en este equipo; se enviarán solos al volver la señal.' : 'Ninguno.', SYNC.dirty ? 'warn' : '') : '';
+  const abrir = location.protocol === 'file:' ? row('Abrir la aplicación sin señal', 'Estás usando el archivo guardado en el equipo: abre sin señal.')
+    : sw === 'ok' ? row('Abrir la aplicación sin señal', 'Lista: este navegador guardó la aplicación y abre aunque no haya señal.')
+    : sw === 'wait' ? row('Abrir la aplicación sin señal', 'Se está preparando. Recarga la página una vez con señal.', 'warn')
+    : row('Abrir la aplicación sin señal', 'No disponible en esta forma de abrirla (por ejemplo, dentro de otra página). Guarda el HTML con datos o ábrela desde GitHub Pages.', 'warn');
+  const reglas = IS_SP ? '<p class="muted" style="margin:10px 0 0;font-size:12.5px">Sin señal puedes consultar y también editar: lo que cambies se guarda en este equipo y, al volver la señal, se fusiona con los cambios de otras personas (no se pisan). Si dos personas cambiaron el mismo campo, gana el cambio más reciente.</p>' : '';
+  await dlg2(`<div class="dh"><h3>Uso sin conexión</h3></div><div class="db off">${conn}${datos}${pend}${abrir}${reglas}</div><div class="df">${IS_SP ? '<button type="button" class="btn" id="off-sync">Actualizar ahora</button>' : ''}<span class="sp"></span><button type="button" class="btn pri" data-r="1">Cerrar</button></div>`,
+    (d, finish) => { const b = d.querySelector('#off-sync'); if (b) b.onclick = () => { finish(1); syncNow({ manual: true }); }; });
+}
+
 /* ---------- copia local de cambios sin enviar (SharePoint) ---------- */
 function savePending() {
   if (!IS_SP || !DB || !SYNC.dirty) return;
@@ -5325,6 +5677,7 @@ function postMerge(M) {
 function commit(env, token, M, S0, seq0, opt, who) {
   BASE = { env, token }; snap(env.wid, env.db);
   SYNC.last = nowISO(); SYNC.by = env.savedBy || ''; SYNC.err = ''; SYNC.state = 'idle'; SYNC.missing = false; backoff = 0;
+  saveCache();
   const res = applyResult(M, S0, seq0), changed = res === 'applied' || res === 'deferred';
   if (res !== 'reset' && DSEQ === seq0) { SYNC.dirty = false; clearPending(); } else { SYNC.dirty = true; again = true; savePending(); }
   if (SYNC.orphans) { toast(`Se descartaron ${SYNC.orphans} ${plural(SYNC.orphans, 'tarea', 'tareas')} de proyectos que otra persona eliminó.`); SYNC.orphans = 0; }
@@ -5419,6 +5772,7 @@ function syncNow(opt) {
 async function runSync(opt) {
   lastCheck = Date.now();
   const st0 = SYNC.state;
+  if (st0 === 'offline') opt = Object.assign({}, opt, { wasOff: true, wasDirty: SYNC.dirty });
   SYNC.state = SYNC.dirty ? 'saving' : (opt.manual ? 'syncing' : (st0 === 'offline' || st0 === 'error' ? st0 : 'idle'));
   if (SYNC.state !== st0) refreshSyncUI();
   for (let i = 0; i < 5; i++) {
@@ -5433,7 +5787,8 @@ function syncDone(r, opt) {
   if (r === 'blocked' || r === 'missing') backoff = Math.min(300000, backoff ? backoff * 2 : 20000);
   else {
     SYNC.state = 'idle'; SYNC.err = ''; backoff = 0; SYNC.last = nowISO();
-    if (opt && opt.manual && !opt.first && !opt.quiet) toast('Datos actualizados.');
+    if (opt && opt.wasOff && !opt.first) toast(opt.wasDirty ? 'Conexión recuperada: se enviaron tus cambios y los datos están al día.' : 'Conexión recuperada: datos actualizados.');
+    else if (opt && opt.manual && !opt.first && !opt.quiet) toast('Datos actualizados.');
   }
   refreshSyncUI();
 }
@@ -5483,7 +5838,7 @@ function syncLabel() {
   if (SYNC.loading) { cls = 'wait'; txt = 'Conectando con ' + PNAME() + '…'; }
   else if (SYNC.blocked) { cls = 'err'; txt = 'Datos bloqueados: archivo no válido'; }
   else if (SYNC.missing) { cls = 'err'; txt = 'Falta el archivo de datos'; }
-  else if (SYNC.state === 'offline') { cls = 'warn'; txt = 'Sin conexión' + (SYNC.dirty ? ' · cambios pendientes de enviar' : ''); }
+  else if (SYNC.state === 'offline') { cls = 'warn'; txt = 'Sin conexión' + (SYNC.last ? ' · datos del ' + fmtDHM(SYNC.last) : '') + (SYNC.dirty ? ' · cambios pendientes de enviar' : ''); }
   else if (SYNC.state === 'error') { cls = 'err'; txt = 'Error de sincronización'; }
   else if (SYNC.state === 'saving' || SYNC.dirty) { cls = 'wait'; txt = 'Guardando en ' + PNAME() + '…'; }
   else if (SYNC.state === 'syncing') { cls = 'wait'; txt = 'Buscando cambios…'; }
@@ -5496,7 +5851,7 @@ function updateSaveBadge() {
   if (IS_SP) {
     if (SYNC.loading) txt = '';
     else if (SYNC.blocked || SYNC.missing || SYNC.state === 'error') { txt = 'No se pudo guardar'; cls += ' warn'; }
-    else if (SYNC.state === 'offline') { txt = SYNC.dirty ? 'Sin conexión · cambios pendientes' : 'Sin conexión'; cls += ' warn'; }
+    else if (SYNC.state === 'offline') { txt = SYNC.dirty ? 'Sin conexión · cambios pendientes' : 'Sin conexión · datos del ' + (SYNC.last ? fmtDHM(SYNC.last) : 'equipo'); cls += ' warn'; }
     else if (SYNC.state === 'saving' || SYNC.dirty) txt = 'Guardando…';
     else if (SYNC.state === 'syncing') txt = 'Buscando cambios…';
     else txt = SYNC.last ? `Guardado · ${fmtHM(SYNC.last)}` : '';
@@ -5515,7 +5870,7 @@ function renderBanner() {
   if (SYNC.blocked) L.push(it('err', 'alert', `<b>No se puede usar el archivo de datos.</b> ${esc(SYNC.blocked)} <span>No se guarda nada mientras tanto para no dañar el archivo compartido.</span>`, btn('syncretry', 'Reintentar')));
   else if (SYNC.missing) L.push(it('err', 'alert', (IS_NET ? '<b>La base compartida quedó vacía en la hoja.</b> <span>Puedes volver a publicarla con los datos que tienes en pantalla.</span>' : '<b>El archivo de datos ya no está en la biblioteca.</b> <span>Puedes volver a crearlo con los datos que tienes en pantalla.</span>'), btn('recreate', 'Recrear el archivo', 'pri') + btn('syncretry', 'Reintentar')));
   else if (SYNC.state === 'error' && SYNC.err) L.push(it('err', 'alert', IS_SP ? `<b>No se pudo sincronizar.</b> ${esc(SYNC.err)}` : `<b>No se pudo guardar.</b> ${esc(SYNC.err)} <span>Para no perder cambios usa Datos › Guardar HTML con datos o Descargar respaldo.</span>`, btn('syncretry', 'Reintentar')));
-  else if (SYNC.state === 'offline') L.push(it('warn', 'status', `<b>Sin conexión con ${PNAME()}.</b> <span>${SYNC.dirty ? 'Tus cambios se conservan en este equipo y se enviarán solos al volver la conexión.' : 'Se reintentará solo.'}</span>`, ''));
+  else if (SYNC.state === 'offline') L.push(it('warn', 'status', `<b>Sin conexión con ${PNAME()}.</b> <span>Estás viendo la última copia sincronizada${SYNC.last ? ' (' + esc(fmtDHM(SYNC.last)) + ')' : ''}. ${SYNC.dirty ? 'Tus cambios se conservan en este equipo y se enviarán solos al volver la conexión.' : 'Puedes seguir consultando y editando; al volver la señal se actualiza solo.'}</span>`, btn('offline', 'Ver detalle')));
   if (SYNC.ro && IS_SP) L.push(it('info', 'status', (IS_NET ? '<b>Solo lectura.</b> <span>Entraste con la clave de lectura: puedes ver todo, pero no modificar. Para editar usa la clave de edición (Datos › Conexión).</span>' : '<b>Solo lectura.</b> <span>No tienes permiso para editar la carpeta de datos: puedes ver todo, pero no modificar.</span>'), ''));
   if (SYNC.stash) L.push(it('warn', 'status', `<b>Copia de cambios locales guardada.</b> ${esc(SYNC.stash.reason)}`, btn('stashdl', 'Descargar copia') + btn('stashx', 'Descartar')));
   if (SYNC.stale && !IS_SP) L.push(it('warn', 'status', '<b>Otra pestaña cambió los datos.</b> <span>Si sigues editando aquí, se sobrescribirán los cambios de la otra pestaña.</span>', btn('reloadlocal', 'Cargar los cambios', 'pri')));
@@ -5536,7 +5891,7 @@ async function startSP() {
   if (!cfg.fetch || !cfg.webUrl) { SYNC.loading = false; SYNC.state = 'error'; SYNC.err = 'Falta la configuración de SharePoint (sitio y carpeta de datos).'; renderAll(); return; }
   PROV = makeSP(cfg);
   loadStashInfo();
-  loadPending();
+  if (loadPending() || loadCache()) { SYNC.loading = false; SYNC.state = 'syncing'; }     // se muestran de inmediato los datos guardados en este equipo; el servicio los actualiza en segundo plano
   renderAll();
   try { SYNC.ro = (await PROV.perms()) === 'ro'; } catch (e) { /* se descubrirá al escribir */ }
   await syncNow({ first: true, manual: true });
@@ -5548,7 +5903,7 @@ async function startNet() {
   if (!NET_URL_OK(String(cfg.url || '')) || !cfg.key) { SYNC.loading = false; SYNC.state = 'error'; SYNC.err = 'La conexión está incompleta. Abre Datos › Conexión para configurarla.'; renderAll(); return; }
   PROV = makeNet(cfg);
   loadStashInfo();
-  loadPending();
+  if (loadPending() || loadCache()) { SYNC.loading = false; SYNC.state = 'syncing'; }     // se muestran de inmediato los datos guardados en este equipo; el servicio los actualiza en segundo plano
   renderAll();
   try { SYNC.ro = (await PROV.perms()) === 'ro'; } catch (e) { /* se descubrirá al sincronizar */ }
   await syncNow({ first: true, manual: true });
@@ -5580,7 +5935,7 @@ function netDialog(pre) {
   (d, finish) => {
     const f = d.querySelector('#nform'), res = d.querySelector('#nres'); f.addEventListener('input', () => clearErrors(f));
     const off = d.querySelector('#noff');
-    if (off) off.onclick = async () => { if (!await confirmDlg('Desconectar', 'Esta aplicación dejará de usar la base compartida y volverá al modo local (los datos compartidos no se borran).', 'Desconectar')) return; try { localStorage.removeItem(NET_KEY); } catch (e) { /* sin almacenamiento */ } location.reload(); };
+    if (off) off.onclick = async () => { if (!await confirmDlg('Desconectar', 'Esta aplicación dejará de usar la base compartida y volverá al modo local (los datos compartidos no se borran).', 'Desconectar')) return; try { localStorage.removeItem(CACHE_KEY); } catch (e) { /* sin almacenamiento */ } try { localStorage.removeItem(NET_KEY); } catch (e) { /* sin almacenamiento */ } location.reload(); };
     f.onsubmit = async e => {
       e.preventDefault(); const url = f.elements.url.value.trim(), key = f.elements.key.value.trim();
       if (!NET_URL_OK(url)) { fieldError(f, f.elements.url, 'La dirección debe ser la URL de la implementación: https://script.google.com/macros/s/…/exec'); return; }
@@ -5771,6 +6126,10 @@ return {
   try {
     var api = createGloriaApp(host, { mode: net ? 'net' : 'local', net: net, invite: invite, css: txt('app-css'), seed: seed, srcHTML: SRC, logo: txt('app-logo').trim(), xlsx: window.XLSX });
     if (window.__GLORIA_TEST__) window.__gloria = api;
+    try {   // la aplicación se guarda en el navegador para abrir sin señal (sw.js debe estar junto al index.html)
+      var okH = location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+      if ('serviceWorker' in navigator && okH && !/sharepoint\.com$/i.test(location.hostname) && (!window.__GLORIA_TEST__ || window.__GLORIA_SW_TEST__)) navigator.serviceWorker.register('sw.js').catch(function () { /* sin sw.js: funciona igual, solo que no abre sin señal */ });
+    } catch (e) { /* sin service worker */ }
   } catch (e) {
     console.error(e);
     host.innerHTML = '<p style="font:15px system-ui;margin:24px;color:#a32020">No se pudo iniciar la aplicación: ' + String(e && e.message || e).replace(/[<&]/g, '') + '</p>';
