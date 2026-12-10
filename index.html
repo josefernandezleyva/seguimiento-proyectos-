@@ -93,6 +93,41 @@ td .asg-chip{display:block;width:max-content;margin:3px 0 0}
 /* ---- Uso sin conexión ---- */
 .off-r{display:grid;gap:2px;padding:9px 12px;border-left:5px solid var(--good);background:var(--surface-2);border-radius:8px;margin-bottom:8px}
 .off-r.warn{border-left-color:var(--warn)}.off-r b{font-size:13px;color:var(--ink)}.off-r span{font-size:13.5px;color:var(--ink-2)}
+
+/* ---- Organigrama: grilla y vínculo con Maestros / Asignación ---- */
+.og-layout.gr{display:block}.og-layout.gr .og-p{display:none}
+.ogg-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px}.ogg-bar .sp{flex:1}.ogg-f{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-2)}
+.ogg-f select{border:1px solid var(--line-2);border-radius:8px;padding:6px 8px;background:#fff;min-height:34px;font:inherit}
+.ogg-w{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.ogg{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:1120px}
+.ogg th{position:sticky;top:0;z-index:2;background:var(--surface-2);text-align:left;font-size:11.5px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em;padding:8px 6px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+.ogg td{padding:3px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ogg th.c,.ogg td.c{text-align:center}.ogg th.r,.ogg td.r{text-align:right}
+.ogg tr.vac td{background:#fff7f7}.ogg tr.hit td{background:#fff9e0}
+.ogg input[type=text],.ogg select{width:100%;box-sizing:border-box;border:1px solid transparent;border-radius:6px;padding:5px 7px;background:transparent;font:inherit;color:inherit;min-height:32px;text-overflow:ellipsis}
+.ogg input[type=text]:hover,.ogg select:hover{border-color:var(--line-2);background:#fff}
+.ogg input[type=text]:focus,.ogg select:focus{border-color:var(--b500);background:#fff;outline:2px solid var(--b200);outline-offset:0}
+.ogg input[type=text]:disabled,.ogg select:disabled{color:var(--ink-3);cursor:not-allowed}
+.ogg input[type=text]::placeholder{color:var(--ink-3);opacity:.8}
+.ogg td.gc{min-width:230px}.ogg .gi{padding-left:calc(var(--d,0)*14px);border-left:2px solid transparent}.ogg td:nth-child(2){min-width:150px}.ogg td:nth-child(5){min-width:200px}.ogg td:nth-child(6){min-width:150px}.ogg td:nth-child(4){min-width:130px}
+.ogg td.act{white-space:nowrap;text-align:right}.ogg td.act .btn{min-width:30px}
+.og-pr{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:6px}.og-pr li{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--surface-2);font-size:13px}
+.og-mb{margin-left:6px;vertical-align:middle;white-space:nowrap}
+.asg-os{max-width:100%;border:1px solid var(--line-2);border-radius:8px;padding:6px 8px;background:#fff;min-height:36px;font:inherit;font-size:13px}
+.asg-pc small.ext{background:#7a5300}
+@media (pointer:coarse),(hover:none),(max-width:1100px){.asg-os{min-height:44px}.ogg input[type=text],.ogg select,.ogg .btn,.ogg-f select{min-height:44px}.ogg td.act .btn{min-width:44px}.ogg input[type=checkbox]{width:32px;height:32px}.ogg-bar .btn{min-height:44px}}
+:host([data-w="xs"]) .ogg,:host([data-w="sm"]) .ogg{min-width:0;display:block}
+:host([data-w="xs"]) .ogg thead,:host([data-w="sm"]) .ogg thead{display:none}
+:host([data-w="xs"]) .ogg tbody,:host([data-w="sm"]) .ogg tbody{display:grid;gap:10px;padding:8px}
+:host([data-w="xs"]) .ogg tr,:host([data-w="sm"]) .ogg tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px;border:1px solid var(--line-2);border-radius:10px;background:#fff}
+:host([data-w="xs"]) .ogg td,:host([data-w="sm"]) .ogg td{display:block;border:0;padding:0;text-align:left;min-width:0!important}
+:host([data-w="xs"]) .ogg td::before,:host([data-w="sm"]) .ogg td::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+:host([data-w="xs"]) .ogg td.act::before,:host([data-w="sm"]) .ogg td.act::before{content:none}
+:host([data-w="xs"]) .ogg td.gc,:host([data-w="sm"]) .ogg td.gc,:host([data-w="xs"]) .ogg td:nth-child(2),:host([data-w="sm"]) .ogg td:nth-child(2),:host([data-w="xs"]) .ogg td:nth-child(5),:host([data-w="sm"]) .ogg td:nth-child(5),:host([data-w="xs"]) .ogg td.nt,:host([data-w="sm"]) .ogg td.nt,:host([data-w="xs"]) .ogg td.act,:host([data-w="sm"]) .ogg td.act{grid-column:1/-1}
+:host([data-w="xs"]) .ogg .gi,:host([data-w="sm"]) .ogg .gi{padding-left:0}
+:host([data-w="xs"]) .ogg td.c,:host([data-w="sm"]) .ogg td.c{text-align:left}
+:host([data-w="xs"]) .ogg td.act,:host([data-w="sm"]) .ogg td.act{text-align:left;display:flex;gap:6px;flex-wrap:wrap}
+@media print{#v-org .ogg-bar{display:none!important}#v-org .ogg-w{max-height:none;overflow:visible}}
 </script>
 <script id="app-logo" type="text/plain">data:image/png;base64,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</script>
 <script>
@@ -279,7 +314,8 @@ function seedOrganigrama() {
     ['ali', 'gh', TN, 'Gerente de TI / Jefe de TI ALIMENTOS', '', 0, 'Perú (Angela R.) · Chile (Ricardo K.) · Ecuador (Fernando C.) · Argentina (TBC) · Colombia (Juan Pablo R.)'],
     ['otr', 'gh', TN, 'Gerente de TI / Jefe de TI OTROS NEGOCIOS', '', 0, 'Empaques (Mario O.) · Transportes (Bony A.) · …']
   ];
-  return R.map(([k, p, area, cargo, nombre, vac, nota], i) => ({ id: 'og-' + k, cargo, nombre, vacante: !!vac, area, padre: p ? 'og-' + p : '', nota: nota || '', orden: i, activo: true }));
+  const PF0 = { jp1: 'pf-jefe', jp2: 'pf-jefe', jp3: 'pf-jefe', laq: 'pf-arq' };
+  return R.map(([k, p, area, cargo, nombre, vac, nota], i) => ({ id: 'og-' + k, cargo, nombre, vacante: !!vac, area, padre: p ? 'og-' + p : '', nota: nota || '', orden: i, activo: true, perfilId: PF0[k] || '', proy: true }));
 }
 /* Responsabilidad del PM en el proyecto (antes «Nivel»: Responsable / Apoyo / Pendiente). Es obligatoria; si no se indica, es Principal. Ids fijos para no duplicar al fusionar. */
 const RESP_DEF = 'Principal';
@@ -383,7 +419,7 @@ function migrateNiveles(o) {
 function migrateDB(o) {
   const M = o.maestros;
   M.pm = M.pm || []; M.estadosTarea = M.estadosTarea || [];
-  ogFix(M);
+  ogFix(M); orgSync(o, false);
   const oc = (o.tablero && Array.isArray(o.tablero.ocultos)) ? o.tablero.ocultos : ['archived'];
   if (o.tablero) delete o.tablero.ocultos;
   TCOLS.forEach(s => { if (!M.estadosTarea.some(r => r.k === s.k)) M.estadosTarea.push({ id: 'et-' + s.k, k: s.k, nombre: s.l, color: TASK_COLORS[s.k], visible: !oc.includes(s.k), activo: true }); });
@@ -2411,6 +2447,7 @@ const MDEF = [
   { k: 'parametros', t: 'Parámetros', badge: ['Configuración', 'cfg'], desc: 'Umbrales de alerta y semáforo.', special: true }
 ];
 const useN = (m, r) => m.key(r) ? useCount[m.k](r) : 0;
+MDEF.forEach(m => { if (m.k === 'pm') m.desc += ' El equipo de Centro se carga solo desde Organigrama (perfil «Líder de proyecto»); aquí solo se agregan externos.'; if (m.k === 'jp') m.desc += ' El equipo de Centro se carga solo desde Organigrama (perfil «Jefe de proyecto»); aquí solo se agregan externos.'; if (m.k === 'responsables') m.desc += ' Todo el equipo de Centro marcado «En proyectos» en el Organigrama aparece aquí; aquí solo se agregan externos.'; });
 const mcount = k => k === 'parametros' ? 8 : DB.maestros[k].length;
 
 function renderMaestros() {
@@ -2450,7 +2487,7 @@ function masterRows(m) {
     if (c.sel) return `<td${c.half ? '' : ' class="w2"'}${dl}><select data-me="${c.k}" aria-label="${esc(c.l)}">${c.sel.map(([a, b]) => `<option value="${a}"${a === v ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select></td>`;
     if (c.type === 'date') return `<td${dl}><input type="date" data-me="${c.k}" value="${/^\d{4}-\d{2}-\d{2}$/.test(v) ? v : ''}" aria-label="${esc(c.l)}"></td>`;
     if (c.type === 'color') return `<td${dl}><input type="color" data-me="${c.k}" value="${/^#[0-9a-f]{6}$/i.test(v) ? v : '#0e487a'}" aria-label="${esc(c.l)}"></td>`;
-    return `<td${c.type === 'number' || c.half ? '' : ' class="w2"'}${dl}><input type="${c.type === 'number' ? 'number' : 'text'}" ${c.type === 'number' ? 'step="1" min="1"' : ''} ${c.dl ? `list="${c.dl}"` : ''} data-me="${c.k}" value="${esc(v)}" aria-label="${esc(c.l)}"></td>`;
+    return `<td${c.type === 'number' || c.half ? '' : ' class="w2"'}${dl}><input type="${c.type === 'number' ? 'number' : 'text'}" ${c.type === 'number' ? 'step="1" min="1"' : ''} ${c.dl ? `list="${c.dl}"` : ''} data-me="${c.k}" value="${esc(v)}"${ogMasterLink(m.k, c.k, v) ? ' readonly' : ''} aria-label="${esc(c.l)}">${(ogMasterLink(m.k, c.k, v) || {}).badge || ''}</td>`;
   }).join('')}<td class="use" data-use data-l="En uso">${useN(m, r)} ${m.useL}</td>${m.fixed ? '' : `<td class="act" data-l="Activo"><input type="checkbox" data-mact ${r.activo ? 'checked' : ''} aria-label="Activo"></td><td class="act"><button type="button" class="btn sm ghost dng" data-mdel title="Eliminar" aria-label="Eliminar ${esc(m.key(r) || '(vacío)')}">Eliminar</button></td>`}</tr>`).join('');
 }
 function fwRef() {
@@ -2599,6 +2636,7 @@ function refreshMasterCounts() {
 async function masterDelete(btn) {
   const m = MDEF.find(x => x.k === MSEL), tr = btn.closest('tr'), rid = tr.dataset.id, row = DB.maestros[m.k].find(r => r.id === rid); if (!row) return;
   if (!canEdit()) { toast(MSG_RO, 'err'); return; }
+  if (ogMasterLink(m.k, 'nombre', row.nombre)) { toast(`“${row.nombre}” viene del Organigrama. Para quitarla, desmarca «En proyectos» o cambia su perfil en Organigrama › Grilla; no se puede borrar desde aquí.`, 'err'); return; }
   const n = useN(m, row);
   if (n > 0 && !m.free) { toast(`“${m.key(row)}” está en uso (${n} ${m.useL}). Desactívalo en lugar de eliminarlo.`, 'err'); return; }
   if (!await confirmDlg('Eliminar registro', `¿Eliminar “${m.key(row) || '(vacío)'}” de ${m.t}?`, 'Eliminar')) return;
@@ -3652,7 +3690,7 @@ let OSEL = '';                                 // nivel elegido
 let OQ = '';                                   // búsqueda
 const OCOL = new Set();                        // niveles contraídos (solo en esta sesión)
 const OCOLORS = ['#1f5fbf', '#0f7b6c', '#6b3fa0', '#b36b00', '#2f6f8f', '#8a3b5c'];
-const oVista = () => PREFS.orgVista === 'lista' ? 'lista' : PREFS.orgVista === 'graf' ? 'graf' : (HOST.getAttribute('data-w') === 'xs' || HOST.getAttribute('data-w') === 'sm' ? 'lista' : 'graf');
+const oVista = () => PREFS.orgVista === 'grilla' ? 'grilla' : PREFS.orgVista === 'lista' ? 'lista' : PREFS.orgVista === 'graf' ? 'graf' : (HOST.getAttribute('data-w') === 'xs' || HOST.getAttribute('data-w') === 'sm' ? 'lista' : 'graf');
 /* tamaño: 100 % por defecto (legible); «auto» solo si la persona pulsa «Ajustar» y nunca baja de 60 % */
 const OZMIN = 0.6, OZMAX = 1.4, OALL = '__all', OSTAFF = '\u0001staff';
 let OPRINT = false;                            // al imprimir se muestran todas las áreas
@@ -3724,6 +3762,8 @@ function ogFix(M) {
     ['cargo', 'nombre', 'area', 'nota'].forEach(k => { n[k] = String(n[k] == null ? '' : n[k]).trim(); });
     n.vacante = !!n.vacante; n.padre = n.padre && n.padre !== n.id && ids.has(n.padre) ? n.padre : '';
     if (typeof n.orden !== 'number' || isNaN(n.orden)) n.orden = 1e6;
+    if (n.perfilId === undefined) n.perfilId = ogInferPerfil(n);          // datos de versiones anteriores: se sugiere una sola vez (Jefe de proyectos, Líder de arquitectura)
+    n.perfilId = typeof n.perfilId === 'string' ? n.perfilId : ''; n.proy = n.proy !== false;
   });
   L.forEach(n => { const seen = new Set([n.id]); let p = n.padre; while (p) { if (seen.has(p)) { n.padre = ''; break; } seen.add(p); const x = by.get(p); p = x ? x.padre : ''; } });
 }
@@ -3737,16 +3777,17 @@ function renderOrganigrama() {
       <button type="button" class="btn" data-oga="print">Imprimir</button>
       ${w ? `<button type="button" class="btn pri" data-oga="addroot">${PLUS_SVG}Agregar nivel</button>` : ''}</div>
     <div class="og-bar"><div class="og-q"><label class="sr" for="og-q">Buscar en el organigrama</label><input type="search" id="og-q" placeholder="Buscar persona, cargo o área" value="${esc(OQ)}" autocomplete="off"><span class="muted" id="og-hits" aria-live="polite"></span></div>
-      <div class="hrs-pv" role="group" aria-label="Forma de ver el organigrama"><button type="button" class="btn sm" data-oga="vista" data-v="graf" aria-pressed="${v === 'graf'}">Gráfico</button><button type="button" class="btn sm" data-oga="vista" data-v="lista" aria-pressed="${v === 'lista'}">Lista</button></div>
+      <div class="hrs-pv" role="group" aria-label="Forma de ver el organigrama"><button type="button" class="btn sm" data-oga="vista" data-v="graf" aria-pressed="${v === 'graf'}">Gráfico</button><button type="button" class="btn sm" data-oga="vista" data-v="lista" aria-pressed="${v === 'lista'}">Lista</button><button type="button" class="btn sm" data-oga="vista" data-v="grilla" aria-pressed="${v === 'grilla'}">Grilla</button></div>
       ${v === 'graf' ? `<div class="og-zm" role="group" aria-label="Tamaño del gráfico"><button type="button" class="btn sm ic" data-oga="zout" aria-label="Reducir" title="Reducir">−</button><span id="og-zv" class="og-zv" aria-live="polite"></span><button type="button" class="btn sm ic" data-oga="zin" aria-label="Ampliar" title="Ampliar">+</button><button type="button" class="btn sm" data-oga="z100"${z === 1 ? ' aria-pressed="true"' : ''}>100 %</button><button type="button" class="btn sm" data-oga="zfit"${z === 'auto' ? ' aria-pressed="true"' : ''}>Ajustar</button></div>` : ''}
       <span class="sp"></span><button type="button" class="btn sm ghost" data-oga="expall">Expandir todo</button><button type="button" class="btn sm ghost" data-oga="colall">Contraer</button></div>
     <div id="og-tabs">${ogTabs(ix, v)}</div>
-    ${w && ix.L.length > 1 ? '<p class="og-hint muted" id="og-hint">Para reordenar, arrastra un cargo hasta su nueva posición (en pantalla táctil, mantenlo pulsado). Sin arrastrar: Alt + ↑ ↓ sobre un cargo o los botones de «Orden» del panel.</p>' : ''}
-    <div class="og-layout"><div class="card og-body" id="og-body">${ogBody(ix, v)}</div><aside class="card og-p" id="og-panel" aria-label="Detalle y ruta de escalamiento">${ogPanel(ix)}</aside></div>`;
+    ${v === 'grilla' ? ogGridHint() : w && ix.L.length > 1 ? '<p class="og-hint muted" id="og-hint">Para reordenar, arrastra un cargo hasta su nueva posición (en pantalla táctil, mantenlo pulsado). Sin arrastrar: Alt + ↑ ↓ sobre un cargo o los botones de «Orden» del panel.</p>' : ''}
+    <div class="og-layout${v === 'grilla' ? ' gr' : ''}"><div class="card og-body" id="og-body">${ogBody(ix, v)}</div><aside class="card og-p" id="og-panel" aria-label="Detalle y ruta de escalamiento">${ogPanel(ix)}</aside></div>`;
   ogFit(); ogHits(ix); ogCenter();
 }
 function ogBody(ix, v) {
   if (!ix.L.length) return `<div class="og-empty"><p><b>El organigrama está vacío.</b></p><p class="muted">Agrega el nivel superior y luego sus subniveles.</p>${canEdit() ? `<button type="button" class="btn pri" data-oga="addroot">${PLUS_SVG}Agregar nivel superior</button>` : ''}</div>`;
+  if (v === 'grilla') return ogGrid(ix);
   const af = oArea(ix);
   return v === 'lista' ? `<div class="og-list">${ix.roots.map(r => ogLi(ix, r, 0)).join('')}</div>` : `<div class="og-wrap" id="og-wrap"><div class="og-zoomer" id="og-zoomer">${ix.roots.map((r, i) => ogTree(ix, r, i, af)).join('')}</div></div>`;
 }
@@ -3798,6 +3839,7 @@ function ogPanel(ix) {
     <h4>Ruta de escalamiento</h4>${esc1}
     ${up.length ? `<button type="button" class="btn sm" data-oga="copy" data-id="${esc(n.id)}">Copiar ruta</button>` : ''}
     ${ks.length ? `<h4>Subniveles</h4><ul class="og-kl">${ks.map(k => `<li><button type="button" class="og-pl" data-og="${esc(k.id)}"><span><b>${esc(ogTit(k))}</b><br>${k.vacante ? '<span class="og-w vac">Vacante</span>' : esc(k.nombre || '—')}</span></button></li>`).join('')}</ul>` : ''}
+    ${ogPanelProy(n)}
     ${w ? `<h4>Mantener</h4><div class="og-acts"><button type="button" class="btn sm pri" data-oga="add" data-id="${esc(n.id)}">${PLUS_SVG}Agregar subnivel</button>${n.padre && ix.byId.has(n.padre) ? `<button type="button" class="btn sm" data-oga="addsib" data-id="${esc(n.id)}">Agregar al mismo nivel</button>` : ''}<button type="button" class="btn sm" data-oga="edit" data-id="${esc(n.id)}">Editar</button><button type="button" class="btn sm ghost dng" data-oga="del" data-id="${esc(n.id)}">Eliminar</button></div>${ordBlock}` : ''}`;
 }
 function ogHits(ix) {
@@ -3846,12 +3888,169 @@ function ogSelect(id, reveal) {
 }
 
 /* ---------- acciones ---------- */
+/* ---------- v17 · Organigrama ⇄ Maestros ⇄ Asignación del proyecto ----------
+   El organigrama es la fuente de las personas del equipo de Centro. Cada persona (con nombre, no vacante, no «TBC») puede tener un perfil de proyecto (maestro Perfiles)
+   y la marca «En proyectos». De ahí salen: Maestros › Responsables (todas las marcadas), PM (perfil Líder de proyecto) y JP (perfil Jefe de proyecto), el selector
+   «Del organigrama» de la pestaña Asignación del proyecto y la lista de proyectos de cada persona. Las personas externas se siguen agregando a mano en Maestros.
+   Las filas de Maestros que nacen del organigrama llevan src:'org' y un id fijo (se funden sin duplicarse si dos personas editan a la vez); nunca se borran las que están en uso. */
+function ogInferPerfil(n) {
+  const c = String(n.cargo || '');
+  if (/jefe\s+(de\s+)?proyectos?\b/i.test(c)) return 'pf-jefe';
+  if (/^l[ií]der\s+de\s+proyectos?\b/i.test(c)) return 'pf-lider';
+  if (/arquitect/i.test(c)) return 'pf-arq';
+  if (/analista\s+funcional\s+sap/i.test(c)) return 'pf-asap';
+  if (/desarrollador\s+abap/i.test(c)) return 'pf-abap';
+  if (/jefe\s+de\s+datos\s+y\s+anal/i.test(c)) return 'pf-jan';
+  if (/l[ií]der\s+t[eé]cnico/i.test(c)) return 'pf-ltec';
+  return '';
+}
+function ogGente(L) {
+  L = L || (DB && DB.maestros && DB.maestros.organigrama) || [];
+  const by = new Map(), out = [];
+  L.forEach(n => {
+    const nm = String(n.nombre || '').trim(); if (!nm || n.vacante || /^tbc$/i.test(nm)) return;
+    const k = respKey(nm); let g = by.get(k);
+    if (!g) { g = { n: nm, k, cargo: n.cargo || '', area: n.area || '', perfiles: new Set(), proy: false, id: n.id }; by.set(k, g); out.push(g); }
+    if (n.perfilId) g.perfiles.add(n.perfilId);
+    if (n.proy !== false) g.proy = true;
+  });
+  return out;
+}
+function ogSlug(s) { return respKey(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'x'; }
+function ogMasterUsed(o, k, r) { try { return !!(useCount[k] && o === DB && useCount[k](r) > 0); } catch (e) { return true; } }
+function orgSync(o, del) {
+  const M = o && o.maestros; if (!M) return;
+  const G = ogGente(M.organigrama).filter(g => g.proy);
+  [['responsables', () => true], ['pm', g => g.perfiles.has('pf-lider')], ['jp', g => g.perfiles.has('pf-jefe')]].forEach(([k, want]) => {
+    const L = M[k] = M[k] || [], W = G.filter(want), wk = new Set(W.map(g => g.k)), have = new Set(L.map(r => respKey(r.nombre))), ids = new Set(L.map(r => r.id));
+    W.forEach(g => { if (have.has(g.k)) return; let id = 'og-' + k + '-' + ogSlug(g.n), i = 1; while (ids.has(id)) id = 'og-' + k + '-' + ogSlug(g.n) + '-' + (++i); ids.add(id); L.push({ id, nombre: g.n, activo: true, src: 'org' }); });
+    if (del) for (let i = L.length - 1; i >= 0; i--) { const r = L[i]; if (r.src === 'org' && !wk.has(respKey(r.nombre)) && !ogMasterUsed(o, k, r)) L.splice(i, 1); }
+  });
+}
+/* ¿la fila del maestro corresponde a una persona del organigrama? (entonces su nombre se edita allá) */
+function ogMasterLink(mk, ck, nombre) {
+  if (ck !== 'nombre' || !['pm', 'jp', 'responsables'].includes(mk) || !nombre) return null;
+  const g = ogGente().find(x => x.proy && x.k === respKey(nombre)); if (!g) return null;
+  return { g, badge: `<span class="badge cfg og-mb" title="${esc(g.cargo)}${g.area ? ' · ' + esc(g.area) : ''}. Su nombre se edita en Organigrama.">Organigrama</span>` };
+}
+/* proyectos abiertos donde participa una persona: JP, líder (PM) o persona de algún perfil de la asignación */
+function ogProys(nom) {
+  const out = [];
+  DB.proyectos.forEach(p => {
+    if (projCerrado(p)) return;
+    const rs = [];
+    if (p.jp && hNom(p.jp, nom)) rs.push('Jefe de proyecto');
+    if (p.pm && hNom(p.pm, nom)) rs.push('Líder de proyecto');
+    (p.asignaciones || []).forEach(a => { if ((a.personas || []).some(x => hNom(x, nom))) rs.push(perfilNom(a.perfilId)); });
+    if (rs.length) out.push({ p, rs: [...new Set(rs)] });
+  });
+  return out;
+}
+function ogUsoNombre(nom) {
+  const k = respKey(nom);
+  return ['pm', 'jp', 'responsables'].some(m => (DB.maestros[m] || []).some(r => respKey(r.nombre) === k)) || DB.proyectos.some(p => respKey(p.pm) === k || respKey(p.jp) === k || (p.asignaciones || []).some(a => (a.personas || []).some(x => respKey(x) === k))) || DB.tareas.some(t => respKey(t.resp) === k);
+}
+/* corrige el nombre de una persona en Maestros, proyectos (PM, JP, asignación) y tareas */
+function ogRenombrar(a, b) {
+  const ka = respKey(a), kb = respKey(b); if (!ka || !kb || ka === kb) return;
+  ['pm', 'jp', 'responsables'].forEach(mk => {
+    const L = DB.maestros[mk] || [], r = L.find(x => respKey(x.nombre) === ka); if (!r) return;
+    const old = r.nombre, dup = L.find(x => x !== r && respKey(x.nombre) === kb);
+    if (dup) L.splice(L.indexOf(r), 1); else r.nombre = b;
+    cascadeRename(mk, old, b);
+  });
+  DB.proyectos.forEach(p => (p.asignaciones || []).forEach(x => { const seen = new Set(); x.personas = (x.personas || []).map(n => respKey(n) === ka ? b : n).filter(n => { const k = respKey(n); if (seen.has(k)) return false; seen.add(k); return true; }); }));
+}
+function asgPTitle(n) { const g = ogGente().find(x => x.k === respKey(n)); return g ? ` title="${esc(g.cargo)}${g.area ? ' · ' + esc(g.area) : ''}"` : ''; }
+function asgExt(n) { const G = ogGente(); return G.length && !G.some(x => hNom(x.n, n)) ? '<small class="ext" title="No figura en el organigrama de Centro">externo</small>' : ''; }
+function asgOrgSel(r, pm) {
+  const G = ogGente().filter(g => g.proy); if (!G.length) return '';
+  const L = G.filter(x => !r.personas.some(n => hSame(n, x.n)) && !(r.perfilId === PF_LIDER && pm && hSame(pm, x.n))); if (!L.length) return '';
+  const opt = x => `<option value="${esc(x.n)}">${esc(x.n)}${x.cargo ? ' — ' + esc(x.cargo) : ''}</option>`;
+  const mine = L.filter(x => x.perfiles.has(r.perfilId)), rest = L.filter(x => !x.perfiles.has(r.perfilId)).sort((a, b) => cmp(a.n, b.n));
+  return `<label class="sr" for="asg-os-${esc(r.id)}">Agregar del organigrama</label><select class="asg-os" id="asg-os-${esc(r.id)}" data-asg-orgsel><option value="">Del organigrama…</option>${mine.length ? `<optgroup label="Con perfil ${esc(perfilNom(r.perfilId))}">${mine.map(opt).join('')}</optgroup>` : ''}<optgroup label="${mine.length ? 'Resto del equipo de Centro' : 'Equipo de Centro'}">${rest.map(opt).join('')}</optgroup></select>`;
+}
+function ogPanelProy(n) {
+  if (!n.nombre || n.vacante) return `<h4>En proyectos</h4><p class="muted">Cargo sin persona: no aparece en Maestros ni en la asignación de proyectos.</p>`;
+  const L = ogProys(n.nombre), pf = n.perfilId ? perfilNom(n.perfilId) : '';
+  return `<h4>En proyectos</h4><p class="og-meta">${n.proy === false ? '<span class="muted">No disponible para proyectos (desmarcado en «En proyectos»).</span>' : `<span class="hrs-k">${pf ? esc(pf) : 'Sin perfil de proyecto'}</span>`}</p>
+    ${L.length ? `<ul class="og-kl og-pr">${L.map(x => `<li><b>${esc(x.p.nombre)}</b><br><span class="muted">${esc(x.rs.join(' · '))}</span></li>`).join('')}</ul>` : '<p class="muted">Todavía no participa en proyectos abiertos.</p>'}`;
+}
+function ogGridHint() {
+  return `<p class="og-hint muted" id="og-hint">Edita directo en la tabla; cada cambio se guarda al salir de la celda. «Perfil» y «En proyectos» deciden quién aparece en Maestros (Responsables, PM, JP) y en el selector «Del organigrama» de la pestaña Asignación de cada proyecto. Las personas externas a Centro se agregan en Maestros.</p>`;
+}
+/* grilla: una fila por nivel, en el orden del árbol; se edita en la propia celda */
+function ogGrid(ix) {
+  const w = canEdit(), pf = (DB.maestros.perfiles || []).filter(x => x.activo !== false), dis = w ? '' : ' disabled';
+  const areas = [...new Set(ix.L.map(x => ogAreaOf(ix, x)).filter(Boolean))].sort(cmp), fa = PREFS.orgGArea && areas.includes(PREFS.orgGArea) ? PREFS.orgGArea : '';
+  const rows = [], walk = (n, d) => { rows.push([n, d]); ix.kidsOf(n.id).forEach(k => walk(k, d + 1)); }; ix.roots.forEach(r => walk(r, 0));
+  const vis = rows.filter(([n]) => (!OQ || ogHit(n)) && (!fa || norm(ogAreaOf(ix, n)) === norm(fa)));
+  const row = ([n, d]) => {
+    const ban = ogDesc(ix, n.id); ban.add(n.id);
+    const popts = `<option value="">(Nivel superior, sin jefe)</option>` + rows.filter(([x]) => !ban.has(x.id)).map(([x, dx]) => `<option value="${esc(x.id)}" data-d="${dx}"${x.id === n.padre ? ' selected' : ''}>${'— '.repeat(dx)}${esc(ogLbl(x))}</option>`).join('');
+    const fopts = `<option value="">—</option>` + pf.concat((DB.maestros.perfiles || []).filter(x => x.activo === false && x.id === n.perfilId)).map(x => `<option value="${esc(x.id)}"${x.id === n.perfilId ? ' selected' : ''}>${esc(x.nombre)}</option>`).join('');
+    const np = n.nombre && !n.vacante ? ogProys(n.nombre).length : 0, hit = ogHit(n);
+    return `<tr data-id="${esc(n.id)}" class="${n.vacante ? 'vac' : ''}${hit ? ' hit' : ''}">
+      <td data-l="Cargo" class="gc"><div class="gi" style="--d:${Math.min(d, 8)}"><input type="text" data-ogg="cargo" value="${esc(n.cargo)}" maxlength="90" aria-label="Cargo"${dis}></div></td>
+      <td data-l="Persona"><input type="text" data-ogg="nombre" value="${esc(n.vacante ? '' : n.nombre)}" maxlength="80" placeholder="${n.vacante ? 'Vacante' : 'Nombre y apellido'}" aria-label="Persona del cargo ${esc(ogTit(n))}"${n.vacante ? ' disabled' : dis}></td>
+      <td data-l="Vacante" class="c"><input type="checkbox" data-ogg="vacante"${n.vacante ? ' checked' : ''} aria-label="Posición vacante: ${esc(ogTit(n))}"${dis}></td>
+      <td data-l="Área"><input type="text" data-ogg="area" list="dl-ogga" value="${esc(n.area || '')}" maxlength="60" placeholder="${esc(ogAreaOf(ix, n) || '')}" aria-label="Área de ${esc(ogTit(n))}"${dis}></td>
+      <td data-l="Reporta a"><select data-ogg="padre" aria-label="Reporta a, ${esc(ogTit(n))}"${dis}>${popts}</select></td>
+      <td data-l="Perfil en proyectos"><select data-ogg="perfil" aria-label="Perfil en proyectos de ${esc(ogTit(n))}"${dis}>${fopts}</select></td>
+      <td data-l="En proyectos" class="c"><input type="checkbox" data-ogg="proy"${n.proy !== false ? ' checked' : ''} aria-label="Disponible para proyectos: ${esc(ogTit(n))}"${dis}></td>
+      <td data-l="Proyectos abiertos" class="r" data-ogp>${np ? `<span class="badge cfg" title="${esc(ogProys(n.nombre).map(x => x.p.nombre).join(' · '))}">${np}</span>` : '<span class="muted">—</span>'}</td>
+      <td data-l="Notas" class="nt"><input type="text" data-ogg="nota" value="${esc(n.nota || '')}" maxlength="300" aria-label="Notas de ${esc(ogTit(n))}"${dis}></td>
+      <td class="act">${w ? `<button type="button" class="btn sm ghost ic" data-oga="up" data-id="${esc(n.id)}" aria-label="Subir ${esc(ogTit(n))} entre sus pares" title="Subir">↑</button><button type="button" class="btn sm ghost ic" data-oga="down" data-id="${esc(n.id)}" aria-label="Bajar ${esc(ogTit(n))} entre sus pares" title="Bajar">↓</button><button type="button" class="btn sm ghost dng" data-oga="del" data-id="${esc(n.id)}" aria-label="Eliminar ${esc(ogTit(n))}">Eliminar</button>` : ''}</td></tr>`;
+  };
+  return `<div class="ogg-bar"><label class="ogg-f">Área <select data-ogg-f="area" aria-label="Filtrar por área"><option value="">Todas</option>${areas.map(a => `<option value="${esc(a)}"${a === fa ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label><span class="muted">${vis.length} de ${rows.length} ${plural(rows.length, 'nivel', 'niveles')}</span><span class="sp"></span>${w ? `<button type="button" class="btn sm pri" data-oga="gadd">${PLUS_SVG}Agregar fila</button>` : ''}</div>
+    <datalist id="dl-ogga">${areas.map(a => `<option value="${esc(a)}">`).join('')}</datalist>
+    <div class="ogg-w"><table class="ogg"><caption class="sr">Organigrama en grilla: un cargo por fila</caption><thead><tr><th scope="col">Cargo</th><th scope="col">Persona</th><th scope="col" class="c">Vacante</th><th scope="col">Área</th><th scope="col">Reporta a</th><th scope="col">Perfil en proyectos</th><th scope="col" class="c">En proyectos</th><th scope="col" class="r">Proy. abiertos</th><th scope="col">Notas</th><th scope="col"><span class="sr">Acciones</span></th></tr></thead>
+    <tbody>${vis.length ? vis.map(row).join('') : `<tr><td colspan="10" class="empty">Sin coincidencias</td></tr>`}</tbody></table></div>`;
+}
+function ogGridAdd() {
+  if (!canEdit()) { toast(MSG_RO, 'err'); return; }
+  const ix = ogIndex(), padre = OSEL && ix.byId.has(OSEL) ? OSEL : (ix.roots.length === 1 ? ix.roots[0].id : '');
+  const sib = padre ? ix.kidsOf(padre) : ix.roots, rec = { id: uid(), cargo: 'Nuevo cargo', nombre: '', vacante: false, area: '', padre, nota: '', orden: sib.length ? Math.max(...sib.map(x => +x.orden || 0)) + 1 : 0, activo: true, perfilId: '', proy: true };
+  DB.maestros.organigrama.push(rec); OSEL = rec.id; saveSoon(); ogRepaint();
+  const tr = $(`#og-body tr[data-id="${CSSq(rec.id)}"]`), i = tr && $('[data-ogg=cargo]', tr); if (i) { tr.scrollIntoView({ block: 'nearest' }); i.focus(); i.select(); }
+  toast('Fila agregada: escribe el cargo, la persona y el perfil.');
+}
+async function ogGridEdit(t) {
+  if (!canEdit()) { toast(MSG_RO, 'err'); ogRepaint(); return; }
+  const tr = t.closest('tr'), n = (DB.maestros.organigrama || []).find(x => x.id === tr.dataset.id); if (!n) { ogRepaint(); return; }
+  const k = t.dataset.ogg, cl = x => String(x || '').trim().replace(/\s+/g, ' ');
+  let rep = false;
+  if (k === 'cargo') { const v = cl(t.value); if (!v) { toast('El cargo no puede quedar vacío.', 'err'); t.value = n.cargo; return; } if (v === n.cargo) return; n.cargo = v; t.value = v; }
+  else if (k === 'nombre') {
+    const v = cl(t.value), old = n.nombre || ''; t.value = v; if (v === old) return;
+    n.nombre = v;
+    if (old && v && ogUsoNombre(old)) {
+      const ok = await confirmDlg('Cambiar la persona del cargo', `«${old}» figura en Maestros o en proyectos. ¿«${v}» es la misma persona con el nombre corregido?`, 'Sí, corregir en todo', 'No, es otra persona');
+      if (ok) ogRenombrar(old, v);
+    }
+  }
+  else if (k === 'vacante') { n.vacante = t.checked; if (n.vacante) n.nombre = ''; rep = true; }
+  else if (k === 'area') { const v = cl(t.value); if (v === (n.area || '')) return; n.area = v; rep = true; }
+  else if (k === 'padre') {
+    const v = t.value, ix = ogIndex(); if (v === (n.padre || '')) return;
+    if (v && (v === n.id || ogDesc(ix, n.id).has(v))) { toast('Un cargo no puede reportar a sí mismo ni a uno de sus subniveles.', 'err'); t.value = n.padre || ''; return; }
+    const sib = (v ? ix.kidsOf(v) : ix.roots).filter(x => x !== n); n.padre = v; n.orden = sib.length ? Math.max(...sib.map(x => +x.orden || 0)) + 1 : 0; OCOL.delete(v); rep = true;
+  }
+  else if (k === 'perfil') { if (t.value === (n.perfilId || '')) return; n.perfilId = t.value; }
+  else if (k === 'proy') { n.proy = t.checked; }
+  else if (k === 'nota') { const v = String(t.value || '').trim(); if (v === (n.nota || '')) return; n.nota = v; }
+  orgSync(DB, true); reindex(); saveSoon();
+  if (rep) { OSEL = n.id; ogRepaint(); return; }
+  if (k === 'cargo' || k === 'nombre') { $$('#og-body select[data-ogg="padre"] option').forEach(o => { if (o.value === n.id) o.textContent = '— '.repeat(+o.dataset.d || 0) + ogLbl(n); }); }
+  const pc = $('[data-ogp]', tr); if (pc) { const L = n.nombre && !n.vacante ? ogProys(n.nombre) : []; pc.innerHTML = L.length ? `<span class="badge cfg" title="${esc(L.map(x => x.p.nombre).join(' · '))}">${L.length}</span>` : '<span class="muted">—</span>'; }
+}
+
 function ogOrdSib(ix, padre) { return (padre ? ix.kidsOf(padre) : ix.roots); }
 function orgAct(el) {
   if (el.dataset.og !== undefined) { ogSelect(el.dataset.og); return; }
   if (el.dataset.ogt) { const id = el.dataset.ogt; OCOL.has(id) ? OCOL.delete(id) : OCOL.add(id); ogRepaint(id); return; }
   const a = el.dataset.oga, id = el.dataset.id, ix = ogIndex();
-  if (a === 'vista') { PREFS.orgVista = el.dataset.v === 'lista' ? 'lista' : 'graf'; savePrefs(); renderOrganigrama(); const b = $(`[data-oga=vista][data-v=${PREFS.orgVista}]`); if (b) b.focus(); return; }
+  if (a === 'vista') { PREFS.orgVista = ['lista', 'grilla'].includes(el.dataset.v) ? el.dataset.v : 'graf'; savePrefs(); renderOrganigrama(); const b = $(`[data-oga=vista][data-v=${PREFS.orgVista}]`); if (b) b.focus(); return; }
   if (a === 'zin' || a === 'zout') { const z = oZoom() === 'auto' ? parseFloat($('#og-zoomer').style.zoom) || 1 : oZoom(); PREFS.orgZoom = Math.max(OZMIN, Math.min(OZMAX, Math.round((z + (a === 'zin' ? 0.1 : -0.1)) * 10) / 10)); savePrefs(); ogFit(); ogZmMarks(); return; }
   if (a === 'z100' || a === 'zfit') { if (a === 'zfit') PREFS.orgZoom = 'auto'; else delete PREFS.orgZoom; savePrefs(); ogFit(); ogZmMarks(); return; }
   if (a === 'area') { PREFS.orgArea = el.dataset.a; savePrefs(); renderOrganigrama(); const b = $('#og-tabs [aria-pressed=true]'); if (b) b.focus(); return; }
@@ -3868,6 +4067,7 @@ function orgAct(el) {
   }
   if (!canEdit()) { toast(MSG_RO, 'err'); return; }
   if (a === 'addroot') { ogForm({ mode: 'add', padre: '', area: '' }); return; }
+  if (a === 'gadd') { ogGridAdd(); return; }
   const n = ix.byId.get(id); if (!n) { ogRepaint(); return; }
   if (a === 'add') { ogForm({ mode: 'add', padre: n.id, area: n.padre ? ogAreaOf(ix, n) : '' }); return; }
   if (a === 'addsib') { const p = ix.byId.get(n.padre); ogForm({ mode: 'add', padre: n.padre, area: n.area || (p && p.padre ? ogAreaOf(ix, p) : '') }); return; }
@@ -3909,6 +4109,7 @@ function ogDelete(ix, n) {
     const snap = JSON.stringify(DB.maestros.organigrama);
     ks.forEach(k => { k.padre = n.padre; });
     DB.maestros.organigrama = DB.maestros.organigrama.filter(x => x.id !== n.id);
+    orgSync(DB, true); reindex();
     OSEL = n.padre || ''; saveSoon(); ogRepaint(OSEL);
     toast(`Nivel «${ogTit(n)}» eliminado.`, '', 'Deshacer', () => { DB.maestros.organigrama = JSON.parse(snap); saveSoon(); if (VIEW === 'org') ogRepaint(n.id); });
   });
@@ -3926,6 +4127,9 @@ function ogForm(o) {
     ${fld('Cargo / rol *', `<input name="cargo" value="${esc(n.cargo)}" maxlength="90" required autofocus placeholder="Ej.: Jefe de Proyectos TI">`)}
     ${fld('Persona', `<input name="nombre" value="${esc(n.nombre)}" maxlength="80" list="dl-ogn" autocomplete="off" placeholder="Nombre y apellido">`, '', 'Déjalo vacío si el cargo está vacante.')}<datalist id="dl-ogn">${names.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
     <label class="og-chk"><input type="checkbox" name="vacante"${n.vacante ? ' checked' : ''}> Posición vacante</label>
+    ${fld('Perfil en proyectos', `<select name="perfil"><option value="">(Sin perfil)</option>${(DB.maestros.perfiles || []).filter(x => x.activo !== false || x.id === n.perfilId).map(x => `<option value="${esc(x.id)}"${x.id === n.perfilId ? ' selected' : ''}>${esc(x.nombre)}</option>`).join('')}</select>`, '', 'Con «Líder de proyecto» o «Jefe de proyecto» la persona sale como PM o JP en Maestros; en los demás casos se sugiere con ese perfil al agregarla a un proyecto.')}
+    <label class="og-chk"><input type="checkbox" name="proy"${n.proy !== false ? ' checked' : ''}> Disponible para proyectos (aparece en Maestros y en la asignación)</label>
+    ${edit && n.nombre ? `<label class="og-chk"><input type="checkbox" name="renombrar" checked> Si cambio el nombre, corregirlo también en Maestros y proyectos (es la misma persona; desmárcalo si es un reemplazo)</label>` : ''}
     ${fld('Reporta a', `<select name="padre"><option value="">(Nivel superior, sin jefe)</option>${opts.map(([x, d]) => `<option value="${esc(x.id)}"${x.id === (o.padre !== undefined ? o.padre : n.padre) ? ' selected' : ''}>${'— '.repeat(d)}${esc(ogLbl(x))}</option>`).join('')}</select>`)}
     ${fld('Área / columna', `<input name="area" value="${esc(n.area || '')}" maxlength="60" list="dl-oga" autocomplete="off">`, '', 'Define la columna del primer nivel bajo el nivel superior (vacío = staff junto al nivel superior). En niveles más abajo se hereda.')}<datalist id="dl-oga">${areas.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
     ${fld('Notas', `<textarea name="nota" rows="2" maxlength="300">${esc(n.nota || '')}</textarea>`, '', 'Opcional: alcance, países, cobertura, contacto.')}
@@ -3939,10 +4143,13 @@ function ogForm(o) {
       const vac = f.elements.vacante.checked, padre = f.elements.padre.value;
       const rec = edit ? n : { id: uid(), activo: true };
       const padreCambia = edit && (rec.padre || '') !== padre;
-      Object.assign(rec, { cargo, nombre: vac ? '' : g('nombre'), vacante: vac, area: g('area'), nota: f.elements.nota.value.trim(), padre });
+      const nomNuevo = vac ? '' : g('nombre'), nomViejo = edit ? (rec.nombre || '') : '';
+      if (edit && nomViejo && nomNuevo && nomNuevo !== nomViejo && f.elements.renombrar && f.elements.renombrar.checked) ogRenombrar(nomViejo, nomNuevo);
+      Object.assign(rec, { cargo, nombre: nomNuevo, vacante: vac, area: g('area'), nota: f.elements.nota.value.trim(), padre, perfilId: f.elements.perfil.value, proy: f.elements.proy.checked });
       if (!edit || padreCambia) { const sib = (padre ? ix.kidsOf(padre) : ix.roots).filter(x => x !== rec); rec.orden = sib.length ? Math.max(...sib.map(x => +x.orden || 0)) + 1 : 0; }
       if (!edit) DB.maestros.organigrama.push(rec);
       if (padre) OCOL.delete(padre);
+      orgSync(DB, true); reindex();
       OSEL = rec.id; saveSoon(); finish(true); ogRepaint(); ogReveal(rec.id);
       toast(edit ? `Nivel «${cargo}» actualizado.` : `Nivel «${cargo}» agregado.`);
     };
@@ -3966,7 +4173,7 @@ function orgKey(e) {
   return false;
 }
 function orgInput(t) {
-  OQ = t.value.trim(); const ix = ogIndex();
+  OQ = t.value.trim(); if (oVista() === 'grilla') { ogRepaint(); return; } const ix = ogIndex();
   $$('#og-body [data-cid]').forEach(c => { const n = ix.byId.get(c.dataset.cid); if (!n) return; const h = ogHit(n); c.classList.toggle('hit', h); c.classList.toggle('dim', !!OQ && !h); });
   ogHits(ix);
 }
@@ -4246,7 +4453,7 @@ function wireDirty(f) {
 }
 
 /* ---------- identidad: quién hace los cambios (autor de tareas, historial y "actualizado por") ---------- */
-function knownNames() { return [...new Set([...DB.maestros.pm, ...DB.maestros.responsables, ...DB.maestros.jp].map(r => r.nombre).filter(Boolean))]; }
+function knownNames() { return [...new Set([...DB.maestros.pm, ...DB.maestros.responsables, ...DB.maestros.jp].map(r => r.nombre).concat(ogGente().filter(g => g.proy).map(g => g.n)).filter(Boolean))]; }
 /* Ejecuta fn cuando se sabe quién es el usuario. En SharePoint es la identidad de la sesión; en el HTML independiente se pide una vez. */
 function needUser(fn) {
   if (getUser() || IS_HOSTID) { fn(); return; }
@@ -4587,6 +4794,8 @@ function onChange(e) {
   else if (t.matches('[data-swchk]')) { const pid = t.dataset.swchk, v = t.checked; if (!getUser() && !IS_HOSTID) { t.checked = !v; needUser(() => swToggle(pid, v)); } else swToggle(pid, v); }
   else if (t.matches('[data-swsel]')) { if (t.dataset.swsel === 'dia') swSetDia(t.value); else { PREFS.swMine = t.checked; savePrefs(); renderAll(); restoreFocus('[data-swsel="mine"]'); } }
   else if (t.matches('[data-sortsel]')) { SORT = { k: t.value, d: SORT.d }; renderProyectos(); enhanceA11y(); restoreFocus('[data-sortsel]'); }
+  else if (t.matches('[data-ogg]')) ogGridEdit(t);
+  else if (t.matches('[data-ogg-f]')) { PREFS.orgGArea = t.value; savePrefs(); ogRepaint(); }
   else if (t.matches('[data-me]')) masterEdit(t);
   else if (t.matches('[data-mact]')) { if (!canEdit()) { t.checked = !t.checked; toast(MSG_RO, 'err'); return; } const m = MDEF.find(x => x.k === MSEL), r = DB.maestros[m.k].find(x => x.id === t.closest('tr').dataset.id); if (r) { r.activo = t.checked; reindex(); saveSoon(); refreshMasterCounts(); } }
   else if (t.matches('[data-par]')) { if (!canEdit()) { toast(MSG_RO, 'err'); renderMaestros(); return; } paramEdit(t); }
@@ -4927,8 +5136,8 @@ function openProjectNow(id, tab) {
       ${fld('Estado', `<select name="estado">${optsHTML(M.estados, 'nombre', p.estado)}</select>`)}
       ${fld('Prioridad', `<select name="prioridad">${optsHTML([...M.prioridades].sort((a, b) => a.peso - b.peso), 'nombre', p.prioridad)}</select>`)}
       ${fld('Responsabilidad *', `<select name="nivel" required>${optsHTML(M.niveles, 'nombre', p.nivel || respDefault(DB))}</select>`, '', 'Principal o Apoyo. Es obligatoria; si no se indica, es Principal.')}
-      ${fld('PM (Líder de proyecto)', `<select name="pm">${optsHTML(M.pm, 'nombre', p.pm, '(Sin PM)')}</select>`)}
-      ${fld('JP (jefe de proyecto)', `<select name="jp">${optsHTML(M.jp, 'nombre', p.jp, '(Sin JP)')}</select>`)}
+      ${fld('PM (Líder de proyecto)', `<select name="pm">${optsHTML(M.pm, 'nombre', p.pm, '(Sin PM)')}</select>`, '', 'Equipo de Centro: viene del Organigrama (perfil «Líder de proyecto»). Externos: Maestros › PM.')}
+      ${fld('JP (jefe de proyecto)', `<select name="jp">${optsHTML(M.jp, 'nombre', p.jp, '(Sin JP)')}</select>`, '', 'Viene del Organigrama (perfil «Jefe de proyecto»). Externos: Maestros › JP.')}
       ${fld('Asignación (%)', inp('asignacion', p.asignacion == null ? '' : Math.round(p.asignacion * 1000) / 10, 'number', 'min="0" max="100" step="0.5" inputmode="decimal"'))}
       <div class="fld"><label for="f-act">Actualizado${p.actualizadoPor ? ` <small class="by" id="by-act">por ${esc(p.actualizadoPor)}</small>` : ''}</label><input id="f-act" name="actualizado" type="date" value="${esc(p.actualizado || '')}"></div>
       ${fld('Inicio', inp('inicio', p.inicio, 'date'))}
@@ -5098,8 +5307,8 @@ function openProjectNow(id, tab) {
         <div class="asg-pct">${lid ? `<b>${pct == null ? '—' : pctTxt(pct) + ' %'}</b><small>se edita en General › Asignación (%)</small>` : `<label class="sr" for="asg-pc-${esc(r.id)}">Asignación del perfil (%)</label><input id="asg-pc-${esc(r.id)}" type="number" min="0" max="100" step="0.5" inputmode="decimal" data-asg="pct" value="${r.pct == null ? '' : r.pct}" placeholder="%"><span>%</span>`}</div>
         <div class="asg-cap">${cap == null ? 'Sin % definido' : `Tope <b>${hfmt(cap)} h</b> por semana`}</div>
         ${lid ? '' : '<button type="button" class="btn sm ghost dng" data-asg-del>Quitar</button>'}</div>
-        <div class="asg-pe"><span class="lbl">Personas</span>${pers.length ? pers.map(x => `<span class="asg-pc${x.fx ? ' fx' : ''}">${esc(x.n)}${x.fx ? '<small>PM</small>' : `<button type="button" data-asg-delp="${esc(x.n)}" aria-label="Quitar ${esc(x.n)}">×</button>`}</span>`).join('') : '<span class="muted">Sin personas todavía</span>'}
-          <input class="asg-in" data-asg-new list="dl-people" maxlength="80" placeholder="Agregar persona" aria-label="Agregar persona al perfil" autocomplete="off" enterkeyhint="done"><button type="button" class="btn sm" data-asg-addp>Agregar</button></div>
+        <div class="asg-pe"><span class="lbl">Personas</span>${pers.length ? pers.map(x => `<span class="asg-pc${x.fx ? ' fx' : ''}"${asgPTitle(x.n)}>${esc(x.n)}${x.fx ? '<small>PM</small>' : asgExt(x.n)}${x.fx ? '' : `<button type="button" data-asg-delp="${esc(x.n)}" aria-label="Quitar ${esc(x.n)}">×</button>`}</span>`).join('') : '<span class="muted">Sin personas todavía</span>'}
+          ${asgOrgSel(r, pm)}<input class="asg-in" data-asg-new list="dl-people" maxlength="80" placeholder="Agregar persona" aria-label="Agregar persona al perfil" autocomplete="off" enterkeyhint="done"><button type="button" class="btn sm" data-asg-addp>Agregar</button></div>
         <input class="asg-nota" data-asg="nota" maxlength="160" value="${esc(r.nota || '')}" placeholder="Nota (p. ej. suplencia en enero; módulos SD y MM)" aria-label="Nota del perfil" autocomplete="off"></div>`;
     }).join('');
     const sum = ag.reduce((s, r) => s + ((r.perfilId === PF_LIDER ? liderPct() : r.pct) || 0), 0), n = ag.length;
@@ -5130,6 +5339,7 @@ function openProjectNow(id, tab) {
   f.addEventListener('change', e => {
     const t = e.target;
     if (t.name === 'asignacion' || t.name === 'pm') { renderAsg(); return; }
+    if (t.matches('[data-asg-orgsel]')) { const row = t.closest('.asg-r'), i = row && row.querySelector('[data-asg-new]'); if (i && t.value) { i.value = t.value; asgAddP(row); } else if (t) t.value = ''; return; }
     if (!t.matches('[data-asg]')) return;
     const r = ag.find(x => x.id === t.closest('.asg-r').dataset.aid); if (!r) return;
     if (t.dataset.asg === 'perfil') r.perfilId = t.value;
